@@ -1,9 +1,11 @@
 /* ==========================================================================
-   Dark theme draft: black ground, light type, berry kept as the accent.
-   Loaded after site.css; only overrides tokens and the few rules that
-   used ink as a background.
+   Themes: dark (default) and light, switched by data-theme on <html>.
+   Loaded after site.css. Dark overrides the tokens and the few rules that
+   used ink as a background; light keeps site.css's own pattern (dark footer
+   and reflection bands on a light page) with its own tokens.
    ========================================================================== */
 
+/* ---------- dark (default) ---------- */
 :root {
     --paper: #0a0a0c;
     --paper-2: #131317;
@@ -15,16 +17,37 @@
     --display: #f98fbf;          /* soft, light pink, 9:1 on --paper */
     --band: #9e1f5c;             /* richer berry, 6.9:1 with --band-ink */
     --tab-active: #2b1420;
+    --hero-glow: rgba(240, 86, 154, .20);
+    --hero-glow-2: rgba(158, 31, 92, .16);
 }
-
-html { color-scheme: dark; }
-body { background: var(--paper); }
+html:not([data-theme="light"]) { color-scheme: dark; }
 
 /* sections that used ink as their background stay dark, a step off black */
-.dark, .site-footer, .cs-video, .cs-cover--dark, .cs-cover video, .gcard-img--dark { background: #000; color: var(--ink); }
-.site-footer { border-top: 1px solid var(--line); }
-.say-hi, .next .section-title, .reflection .section-title { color: var(--ink); }
+html:not([data-theme="light"]) :is(.dark, .site-footer, .cs-video, .cs-cover--dark, .cs-cover video, .gcard-img--dark) { background: #000; color: var(--ink); }
+html:not([data-theme="light"]) .site-footer { border-top: 1px solid var(--line); }
+html:not([data-theme="light"]) :is(.say-hi, .next .section-title, .reflection .section-title) { color: var(--ink); }
 .ai-flow b.key { color: #111; }
+
+/* ---------- light ---------- */
+:root[data-theme="light"] {
+    --paper: #f7f4f0;
+    --paper-2: #efebe5;
+    --white: #ffffff;
+    --ink: #1a1719;              /* 16:1 on --paper */
+    --ink-soft: #5d5754;         /* 6.5:1 */
+    --line: #d8d2cb;
+
+    --display: #c42a72;          /* deeper pink so it reads on light: 4.9:1 */
+    --band: #9e1f5c;
+    --tab-active: #f5dbe7;
+    --hero-glow: rgba(249, 143, 191, .30);
+    --hero-glow-2: rgba(196, 42, 114, .05);
+    color-scheme: light;
+}
+/* the dark footer / reflection bands keep their light type */
+:root[data-theme="light"] :is(.site-footer, .dark) { --line: #3a363d; }
+
+body { background: var(--paper); }
 
 /* no flat circles in this version */
 .circle { display: none; }
@@ -32,8 +55,8 @@ body { background: var(--paper); }
 /* ---------- hero with the 3D scene ---------- */
 .hero {
     background:
-        radial-gradient(60% 60% at 50% 34%, rgba(240, 86, 154, .20), transparent 70%),
-        radial-gradient(40% 50% at 10% 90%, rgba(158, 31, 92, .16), transparent 70%),
+        radial-gradient(60% 60% at 50% 34%, var(--hero-glow), transparent 70%),
+        radial-gradient(40% 50% at 10% 90%, var(--hero-glow-2), transparent 70%),
         var(--paper);
 }
 .hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; pointer-events: none; }
@@ -83,8 +106,8 @@ body { background: var(--paper); }
 /* on black, the solid button's berry hover needs light text (dark-on-berry fails contrast) */
 .pill--solid:hover { color: var(--band-ink); }
 
-/* "Who I am" on the berry band reads in white, not black */
-.who-title { color: var(--ink); }
+/* "Who I am" on the berry band reads in white, not black, in both themes */
+.who-title { color: var(--band-ink); }
 
 /* scroll cue under the hero: people didn't scroll after "See my works", so invite them down */
 .scroll-cue {
@@ -131,3 +154,23 @@ body { background: var(--paper); }
 .gcard--wide { width: clamp(290px, 37vw, 530px); }
 .gcard-img { height: clamp(260px, 37vh, 375px); }
 .gcard--tall .gcard-img { height: clamp(320px, 49vh, 495px); }
+
+/* ---------- theme switch, right end of the tab bar ---------- */
+.nav { grid-template-columns: repeat(4, 1fr) var(--tabs-h); }
+.theme-toggle {
+    appearance: none; border: 0; border-left: var(--hair); background: none; color: var(--ink);
+    height: var(--tabs-h); display: grid; place-items: center; cursor: pointer; padding: 0;
+    transition: background .2s;
+}
+.theme-toggle:hover { background: var(--paper-2); }
+.theme-toggle:focus-visible { outline: 3px solid var(--display); outline-offset: -5px; }
+.theme-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; grid-area: 1 / 1; transition: opacity .25s, transform .35s; }
+.theme-toggle .i-moon { fill: currentColor; stroke: none; }
+/* dark shows the sun (go light); light shows the moon (go dark) */
+:root[data-theme="light"] .theme-toggle .i-sun,
+:root:not([data-theme="light"]) .theme-toggle .i-moon { opacity: 0; transform: rotate(-60deg) scale(.6); }
+@media (max-width: 640px) {
+    .nav { grid-template-columns: repeat(4, 1fr) 46px; }
+    .nav a { font-size: .68rem; letter-spacing: .02em; }
+    .theme-toggle svg { width: 19px; height: 19px; }
+}

@@ -1,6 +1,22 @@
 (function () {
     document.documentElement.classList.add('js');
 
+    /* ---------- light / dark switch in the tab bar (remembered per browser) ---------- */
+    var root = document.documentElement;
+    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+        var sync = function () {
+            var light = root.dataset.theme === 'light';
+            btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+        };
+        sync();
+        btn.addEventListener('click', function () {
+            var light = root.dataset.theme !== 'light';
+            if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+            try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) { /* private mode: just this page */ }
+            sync();
+        });
+    });
+
     /* Side-project gallery: an endless strip that drifts left to right.
        The cards are cloned on both sides and the position wraps by one set,
        so auto-drift, drag, buttons, keys and touch all share one loop. */
