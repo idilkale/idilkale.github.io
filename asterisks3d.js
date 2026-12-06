@@ -8,7 +8,7 @@
 // small canvas that lives inside the page next to its flat version, so it scrolls
 // with the content natively; one hidden WebGL renderer draws them all.
 import * as THREE from 'three';
-import { makeRenderer, studio, chrome, pinkChrome, loadShape, wobble, cutout } from './chrome3d.js';
+import { makeRenderer, studio, loadShape, wobble, inkMaterial, addSoftLights } from './chrome3d.js';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const targets = [...document.querySelectorAll('.asterisk, .say-hi span')].filter(el => !el.closest('.hero'));
@@ -35,7 +35,8 @@ async function init() {
 
     const shape = await loadShape('ast');
     const geo = shape.geometry;
-    const silver = cutout(chrome), pink = cutout(pinkChrome);
+    const silver = inkMaterial(), pink = silver;          // one quiet matte star everywhere
+    addSoftLights(scene);
 
     const isPink = el => {
         if (el.matches('.say-hi span')) return true;

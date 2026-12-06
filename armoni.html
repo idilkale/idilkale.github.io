@@ -6,40 +6,32 @@
     <title>Armoni · İdil Kale</title>
     <meta name="description" content="Armoni: a solo brand identity project, from logo and mascot to stationery, products, signage, a website and a brochure.">
     <link rel="icon" type="image/png" href="photos/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=League+Gothic&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-    <script>/* apply the saved theme before anything paints */try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet">
+    <script>document.documentElement.dataset.theme='light'</script>
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="theme.css">
-    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-    <script type="module" src="asterisks3d.js"></script>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="case.css">
     <script src="site.js" defer></script>
+    <script src="home.js" defer></script>
+    <script src="case.js" defer></script>
 </head>
-<body>
+<body class="case">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="ast" viewBox="0 0 100 100"><path fill="currentColor" d="M35.5 97.7 10.8 82.6 32.4 56.8 0 50.2 8.1 22.4 39 35.5 35.5 2.3 64.5 2.3 61 35.5 91.9 22.4 100 50.2 67.6 56.8 89.2 82.6 64.5 97.7 49.8 69.1Z"/></symbol>
     </svg>
-    <a class="skip mono" href="#main">Skip to content</a>
-    <nav class="nav mono" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="works.html" aria-current="page">My Works</a>
-        <a href="research.html">My Research</a>
-        <a href="path.html">My Path</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        </button>
-    </nav>
+    <a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="works.html" aria-current="page">Work</a><a href="research.html">Research</a><a href="path.html">Path</a></nav>
+</header>
 
     <main id="main">
         <header class="cs-hero">
             <div class="wrap">
-                <p class="crumbs mono"><a href="works.html">← My works</a><span>/ 03</span></p>
+                <p class="crumbs mono"><a href="works.html">← Work</a><span>/ 03</span></p>
                 <p class="cs-kicker mono">Brand &amp; identity design · 2023 – 2024</p>
                 <h1 class="display cs-title">Armoni</h1>
-                <p class="cs-hook">Can a brand make people feel something before they read a word? I built Armoni on my own, from logo and mascot to signage, to find out.</p>
+                <p class="cs-hook">Can a brand make you feel calm before you read a word? I built Armoni on my own, from logo and mascot to signage, to find out.</p>
                 <dl class="cs-meta">
                     <div><dt>Timeline</dt><dd>September 2023 – May 2024</dd></div>
                     <div><dt>My role</dt><dd>Brand &amp; Identity Designer</dd></div>
@@ -50,11 +42,11 @@
         </header>
 
         <div class="wrap">
-            <figure class="cs-cover"><img src="img/armoni__idilkale-item-extra-1-1600.webp" alt="Armoni outdoor sign" fetchpriority="high" srcset="img/armoni__idilkale-item-extra-1-800.webp 800w, img/armoni__idilkale-item-extra-1-1600.webp 1600w" sizes="(max-width: 1320px) 100vw, 1200px" width="1600" height="900" decoding="async"></figure>
+            <figure class="cs-cover arm-cover"><img src="img/armoni__logo_transparent_new-1600.webp" alt="Armoni logo" fetchpriority="high" decoding="async"></figure>
         </div>
 
         <section class="band ps" aria-label="Problem and solution">
-            <span class="asterisk" aria-hidden="true"><svg><use href="#ast"/></svg></span>
+            
             <div class="wrap ps-grid">
                 <div>
                     <p class="mono">The challenge</p>
@@ -83,129 +75,67 @@
                 <div class="cs-sec-label"><span class="mono">01</span><h2 id="s1" class="display">Concept</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Harmony, literally</h3>
-                    <p>Armoni started as a personal study of how far visual identity can go in shaping how people feel. The name comes from harmony and balance, so color, form and type had to work together everywhere the brand showed up, without visual noise getting in the way.</p>
-                    <ul class="ticks">
-                        <li>Smooth curves inspired by natural movement</li>
-                        <li>A modern but friendly tone</li>
-                        <li>A warm, inviting palette</li>
-                        <li>Consistent spacing and rhythm across layouts</li>
-                    </ul>
-                    <p class="callout">Clear, friendly and approachable. Never corporate, never sterile.</p>
+                    <p>The name means harmony, so color, form and type had to agree everywhere.</p>
+                    <ul class="chips"><li>Natural curves</li><li>Friendly, never corporate</li><li>Warm palette</li><li>Steady rhythm</li></ul>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s2">
-                <div class="cs-sec-label"><span class="mono">02</span><h2 id="s2" class="display">Logo</h2></div>
+                <div class="cs-sec-label"><span class="mono">02</span><h2 id="s2" class="display">Clear space</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Soft shapes, steady structure</h3>
-                    <p>Simple geometric forms give a sense of balance and movement. Rounded shapes add warmth, while the structured composition keeps it ordered. I made horizontal, stacked and icon-only versions so it holds up anywhere.</p>
-                    <figure class="cs-fig"><div class="frame frame--pad"><img src="img/armoni__logo_transparent_new-1600.webp" alt="Armoni logo" loading="lazy" srcset="img/armoni__logo_transparent_new-800.webp 800w, img/armoni__logo_transparent_new-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1062" decoding="async"></div></figure>
-                    <p style="margin-top:28px">A spacing system and construction grid keep it consistent, whether it's scaled up for print or shrunk down to a favicon.</p>
-                    <figure class="cs-fig"><div class="frame"><img src="img/armoni__clearspace-newnew-1600.webp" alt="Armoni logo construction grid and clear space" loading="lazy" srcset="img/armoni__clearspace-newnew-800.webp 800w, img/armoni__clearspace-newnew-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1600" decoding="async"></div><figcaption class="cs-cap">Construction &amp; clear space</figcaption></figure>
+                    <p>A construction grid and clear space keep it steady, from a sign to a favicon.</p>
+                    <figure class="cs-fig cs-fig--clear arm-grid"><img src="img/armoni__clearspace-crop-1600.webp" alt="Armoni logo construction grid and clear space" loading="lazy" decoding="async"></figure>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s3">
                 <div class="cs-sec-label"><span class="mono">03</span><h2 id="s3" class="display">Mascot</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">The part people remember</h3>
-                    <p>A sloth with soft shapes, gentle expressions and a rounded silhouette, echoing the calm in the name. It shows up on packaging, signage, marketing and promotional pieces, and it's what makes the brand feel playful instead of just polished.</p>
-                    <p>Different poses let it flex across moods and uses without losing its identity.</p>
-                    <div class="figs figs--contain figs--keep" style="--cols:3">
-                        <figure><div class="frame"><img src="img/armoni__bbbbbbb-1280.webp" alt="Armoni sloth mascot lying down" loading="lazy" srcset="img/armoni__bbbbbbb-800.webp 800w, img/armoni__bbbbbbb-1280.webp 1280w" sizes="(max-width: 640px) 90vw, 440px" width="1280" height="1908" decoding="async"></div></figure>
-                        <figure><div class="frame"><img src="img/armoni__cccccccc-1280.webp" alt="Armoni sloth mascot sitting" loading="lazy" srcset="img/armoni__cccccccc-800.webp 800w, img/armoni__cccccccc-1280.webp 1280w" sizes="(max-width: 640px) 90vw, 440px" width="1280" height="1908" decoding="async"></div></figure>
-                        <figure><div class="frame"><img src="img/armoni__ddddddd-1280.webp" alt="Armoni sloth mascot, third pose" loading="lazy" srcset="img/armoni__ddddddd-800.webp 800w, img/armoni__ddddddd-1280.webp 1280w" sizes="(max-width: 960px) 100vw, 760px" width="1280" height="1908" decoding="async"></div></figure>
-                    </div>
+                    <p>A calm sloth, in three poses.</p>
+                    <div class="sloths"><img src="img/armoni__sloth-lying-800.webp" alt="Sloth lying down" loading="lazy"><img src="img/armoni__sloth-sitting-800.webp" alt="Sloth sitting" loading="lazy"><img src="img/armoni__sloth-up-800.webp" alt="Sloth with arms up" loading="lazy"></div>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s4">
-                <div class="cs-sec-label"><span class="mono">04</span><h2 id="s4" class="display">Color &amp; type</h2></div>
+                <div class="cs-sec-label"><span class="mono">04</span><h2 id="s4" class="display">Brand manual</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">The rules behind the warmth</h3>
-                    <p>Warm, inviting tones paired with neutral supporting shades give every touchpoint the same rhythm without locking layouts into one rigid look. Fira Sans carries body text and headings; Montserrat appears mostly in logo applications. Hierarchy guidelines cover print, web and signage.</p>
+                    <ul class="chips"><li>Fira Sans for text</li><li>Montserrat for the logo</li><li>Warm tones, neutral support</li></ul>
                     <div class="flip"><iframe src="https://online.fliphtml5.com/kmhni/jjdo/" title="Armoni branding manual" loading="lazy" allowfullscreen></iframe></div>
-                    <span class="cs-cap">Branding manual</span>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s5">
-                <div class="cs-sec-label"><span class="mono">05</span><h2 id="s5" class="display">Stationery</h2></div>
-                <div class="cs-body">
-                    <h3 class="cs-headline">The brand's formal side</h3>
-                    <p>Business cards, envelopes, folders, letterhead and printed documents, all following the same spacing, color accents and mascot placement as the rest of the system.</p>
-                    <figure class="cs-fig"><div class="frame"><img src="img/armoni__idilkale-stationary-package-1600.webp" alt="Armoni stationery package" loading="lazy" srcset="img/armoni__idilkale-stationary-package-800.webp 800w, img/armoni__idilkale-stationary-package-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1060" decoding="async"></div></figure>
-                </div>
-            </section>
-
-            <section class="cs-sec" aria-labelledby="s6">
-                <div class="cs-sec-label"><span class="mono">06</span><h2 id="s6" class="display">Products</h2></div>
+                <div class="cs-sec-label"><span class="mono">05</span><h2 id="s5" class="display">Products</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Something you can hold</h3>
-                    <p>I took the identity into everyday products, each working the mascot, palette and illustration style into something functional. Same rounded forms, same soft color transitions, so they all feel like they came from the same place.</p>
-                    <div class="figs figs--keep products">
-                        <figure><div class="frame frame--cover"><img src="img/assets__armoni-diffuser-1172.webp" alt="Armoni reed diffuser and bottle" loading="lazy" srcset="img/assets__armoni-diffuser-800.webp 800w, img/assets__armoni-diffuser-1172.webp 1172w" sizes="(max-width: 640px) 90vw, 440px" width="1172" height="1400" decoding="async"></div><figcaption class="cs-cap">Home scent</figcaption></figure>
-                        <figure><div class="frame frame--cover"><img src="img/assets__armoni-wine-1262.webp" alt="Armoni Merlot wine bottles and gift bag" loading="lazy" srcset="img/assets__armoni-wine-800.webp 800w, img/assets__armoni-wine-1262.webp 1262w" sizes="(max-width: 960px) 100vw, 760px" width="1262" height="1400" decoding="async"></div><figcaption class="cs-cap">Wine &amp; gift bag</figcaption></figure>
-                        <figure><div class="frame" style="background:#666666"><img src="img/assets__armoni-shampoo-1400.webp" alt="Armoni shampoo bottles in three scents" loading="lazy" srcset="img/assets__armoni-shampoo-800.webp 800w, img/assets__armoni-shampoo-1400.webp 1400w" sizes="(max-width: 960px) 100vw, 760px" width="1400" height="1154" decoding="async"></div><figcaption class="cs-cap">Shampoo line</figcaption></figure>
-                        <figure><div class="frame" style="background:#d0d2d0"><img src="img/assets__armoni-juice-760.webp" alt="Armoni organic orange juice bottle" loading="lazy" width="760" height="1400" decoding="async"></div><figcaption class="cs-cap">Juice</figcaption></figure>
-                    </div>
+                    <div class="tiles"><figure class="tile"><div class="tile-img" style="--bg:#9ca3a2"><img src="img/armoni__idilkale-item-main-3-1600.webp" alt="Armoni mug and gift box with the sloth" loading="lazy" decoding="async"></div><figcaption>Mug</figcaption></figure><figure class="tile"><div class="tile-img" style="--bg:#a4a3a4"><img src="img/assets__armoni-diffuser-1172.webp" alt="Armoni reed diffuser" loading="lazy" decoding="async"></div><figcaption>Diffuser</figcaption></figure><figure class="tile"><div class="tile-img" style="--bg:#767676"><img src="img/assets__armoni-wine-1262.webp" alt="Armoni Merlot bottles and gift bag" loading="lazy" decoding="async"></div><figcaption>Wine</figcaption></figure><figure class="tile"><div class="tile-img" style="--bg:#666666"><img src="img/assets__armoni-shampoo-1400.webp" alt="Armoni shampoo in three scents" loading="lazy" decoding="async"></div><figcaption>Shampoo</figcaption></figure><figure class="tile"><div class="tile-img" style="--bg:#d0d3d0"><img src="img/assets__armoni-juice-760.webp" alt="Armoni orange juice bottle" loading="lazy" decoding="async"></div><figcaption>Juice</figcaption></figure></div>
                 </div>
             </section>
-
+            <section class="cs-sec" aria-labelledby="s6">
+                <div class="cs-sec-label"><span class="mono">06</span><h2 id="s6" class="display">In the world</h2></div>
+                <div class="cs-body">
+                    <h3 class="cs-headline">Merch, print and spaces</h3>
+                    <div class="screens"><div class="screens-track"><figure class="persona"><img src="img/armoni__idilkale-stationary-package-1600.webp" alt="Armoni stationery package" loading="lazy" decoding="async"><figcaption>Stationery</figcaption></figure><figure class="persona"><img src="img/armoni__idilkale-item-main-1-1600.webp" alt="Armoni gift bag with the sloth" loading="lazy" decoding="async"><figcaption>Gift bag</figcaption></figure><figure class="persona"><img src="img/armoni__idilkale-item-main-2-1600.webp" alt="Armoni yoga mat" loading="lazy" decoding="async"><figcaption>Yoga mat</figcaption></figure><figure class="persona"><img src="img/armoni__idilkale-item-main-4-1600.webp" alt="Armoni bath bombs box" loading="lazy" decoding="async"><figcaption>Bath bombs</figcaption></figure><figure class="persona"><img src="img/armoni__idilkale-item-extra-1-1600.webp" alt="Armoni lit outdoor sign" loading="lazy" decoding="async"><figcaption>Signage</figcaption></figure><figure class="persona"><img src="img/armoni__idilkale-item-extra-2-1600.webp" alt="Armoni café interior graphics" loading="lazy" decoding="async"><figcaption>Interior</figcaption></figure></div><p class="screens-hint">Scroll sideways</p></div>
+                </div>
+            </section>
             <section class="cs-sec" aria-labelledby="s7">
-                <div class="cs-sec-label"><span class="mono">07</span><h2 id="s7" class="display">Merch</h2></div>
-                <div class="cs-body">
-                    <h3 class="cs-headline">Let the sloth loose</h3>
-                    <p>Apparel, totes, stickers, notebooks and giveaways for events and pop-ups. Less about function, more about visibility: a low-key way for people to meet the brand and remember it.</p>
-                    <div class="figs figs--fill figs--keep">
-                        <figure><div class="frame"><img src="img/armoni__idilkale-item-main-3-1600.webp" alt="Armoni promotional item" loading="lazy" srcset="img/armoni__idilkale-item-main-3-800.webp 800w, img/armoni__idilkale-item-main-3-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 440px" width="1600" height="1067" decoding="async"></div></figure>
-                        <figure><div class="frame"><img src="img/armoni__idilkale-item-main-4-1600.webp" alt="Armoni packaged product" loading="lazy" srcset="img/armoni__idilkale-item-main-4-800.webp 800w, img/armoni__idilkale-item-main-4-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 440px" width="1600" height="1067" decoding="async"></div></figure>
-                        <figure><div class="frame"><img src="img/armoni__idilkale-item-main-2-1600.webp" alt="Armoni promotional item" loading="lazy" srcset="img/armoni__idilkale-item-main-2-800.webp 800w, img/armoni__idilkale-item-main-2-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1133" decoding="async"></div></figure>
-                        <figure><div class="frame"><img src="img/armoni__idilkale-item-main-1-1600.webp" alt="Armoni promotional item" loading="lazy" srcset="img/armoni__idilkale-item-main-1-800.webp 800w, img/armoni__idilkale-item-main-1-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1600" decoding="async"></div></figure>
-                    </div>
-                </div>
-            </section>
-
-            <section class="cs-sec" aria-labelledby="s8">
-                <div class="cs-sec-label"><span class="mono">08</span><h2 id="s8" class="display">Spaces</h2></div>
-                <div class="cs-body">
-                    <h3 class="cs-headline">A brand you can walk through</h3>
-                    <p>Storefront signage, display walls, interior graphics and wayfinding. Outdoor pieces are built to be recognized from a distance; indoor spaces lean into comfort, color and storytelling up close.</p>
-                    <div class="figs figs--fill">
-                        <figure><div class="frame"><img src="img/armoni__idilkale-item-extra-1-1600.webp" alt="Armoni outdoor sign" loading="lazy" srcset="img/armoni__idilkale-item-extra-1-800.webp 800w, img/armoni__idilkale-item-extra-1-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 440px" width="1600" height="900" decoding="async"></div><figcaption class="cs-cap">Outdoor</figcaption></figure>
-                        <figure><div class="frame"><img src="img/armoni__idilkale-item-extra-2-1600.webp" alt="Armoni indoor space graphics" loading="lazy" srcset="img/armoni__idilkale-item-extra-2-800.webp 800w, img/armoni__idilkale-item-extra-2-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="800" decoding="async"></div><figcaption class="cs-cap">Indoor</figcaption></figure>
-                    </div>
-                </div>
-            </section>
-
-            <section class="cs-sec" aria-labelledby="s9">
-                <div class="cs-sec-label"><span class="mono">09</span><h2 id="s9" class="display">Website</h2></div>
+                <div class="cs-sec-label"><span class="mono">07</span><h2 id="s7" class="display">Website</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Same voice, on a screen</h3>
-                    <p>A responsive site that carries the visual language online, with large visuals, generous spacing and soft transitions. Prototyped in Figma with accessibility, legibility and a mobile-first layout in mind.</p>
-                    <ul class="ticks ticks--cols">
-                        <li>Brand introduction</li>
-                        <li>Product pages</li>
-                        <li>Mascot illustrations</li>
-                        <li>Visual storytelling</li>
-                    </ul>
-                    <figure class="cs-fig"><div class="frame"><img src="img/armoni__website-mockup-1600.webp" alt="Armoni website on a laptop" loading="lazy" srcset="img/armoni__website-mockup-800.webp 800w, img/armoni__website-mockup-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="1068" decoding="async"></div></figure>
-                    <div class="cs-actions"><a class="pill pill--solid mono" href="https://idilkale.wixsite.com/armonii" target="_blank" rel="noopener">Visit the website ↗</a></div>
+                    <figure class="cs-fig cs-fig--clear"><img src="img/armoni__website-mockup-1600.webp" alt="Armoni website on a laptop" loading="lazy" decoding="async"></figure>
+                    <p class="cs-actions"><a class="text-link" href="https://idilkale.wixsite.com/armonii" target="_blank" rel="noopener">Visit the website</a></p>
                 </div>
             </section>
-
-            <section class="cs-sec" aria-labelledby="s10">
-                <div class="cs-sec-label"><span class="mono">10</span><h2 id="s10" class="display">Brochure</h2></div>
+            <section class="cs-sec" aria-labelledby="s8">
+                <div class="cs-sec-label"><span class="mono">08</span><h2 id="s8" class="display">Brochure</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Structured, in print</h3>
-                    <p>Modular grids, clean hierarchy and consistent type bring the identity into a more formal, professional format.</p>
                     <div class="flip"><iframe src="https://online.fliphtml5.com/kmhni/qles/index.html" title="Armoni brochure" loading="lazy" allowfullscreen></iframe></div>
                 </div>
             </section>
         </div>
 
         <section class="dark reflection" aria-labelledby="refTitle">
-            <span class="asterisk" aria-hidden="true"><svg><use href="#ast"/></svg></span>
+            
             <div class="wrap">
                 <p class="section-kicker mono">Reflection</p>
                 <h2 id="refTitle" class="display section-title">What this taught me</h2>
@@ -222,18 +152,11 @@
         </a>
     </main>
 
-    <footer class="site-footer">
-        <div class="wrap">
-            <p class="section-kicker mono" style="color:#bdb6b1">Hiring, collaborating, or just curious?</p>
-            <h2 class="display say-hi">Say hi<span>*</span></h2>
-            <div class="footer-links">
-                <a class="pill mono" href="mailto:idilkale2000@hotmail.com">Email</a>
-                <a class="pill mono" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a class="pill mono" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume ↗</a>
-            </div>
-            <div class="footer-base mono"><span>© 2026 İdil Kale</span><span>Making things work for people</span></div>
-        </div>
-    </footer>
+<footer class="contact" id="contact">
+<div class="contact-top"><p>Hiring, collaborating, or just curious?</p><div class="contact-links"><a class="text-link" href="mailto:idilkale2000@hotmail.com">Email</a><a class="text-link" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn</a><a class="text-link" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume</a></div></div>
+<h2 class="contact-title"><a href="mailto:idilkale2000@hotmail.com">Say hi*</a></h2>
+<div class="footer-base"><p>© 2026 İdil Kale</p><p>Making things work for people</p><a href="#main">Back to top</a></div>
+</footer>
     <a class="to-top" id="toTop" href="#main" aria-label="Back to top"><svg viewBox="0 0 26 30"><path d="M13 29V2M2 13 13 2l11 11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
 </body>
 </html>

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
     <title>İdil Kale · UI/UX &amp; Product Designer</title>
     <meta name="description" content="İdil Kale is a product designer and human-AI interaction researcher who studies how people and AI understand each other.">
     <link rel="canonical" href="https://www.idilkale.com/">
@@ -14,253 +14,49 @@
     <meta property="og:image" content="https://www.idilkale.com/assets/og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" type="image/png" href="photos/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=League+Gothic&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-    <script>/* apply the saved theme before anything paints */try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
-    <link rel="stylesheet" href="site.css">
-    <link rel="stylesheet" href="theme.css">
-    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-    <script type="module" src="asterisks3d.js"></script>
-    <script type="module" src="hero3d.js"></script>
-    <!-- start every hero download at once instead of one after another -->
-    <link rel="preload" as="image" href="assets/hello/poster-wide.webp" fetchpriority="high">
-    <link rel="modulepreload" href="vendor/three/three.module.min.js">
-    <link rel="modulepreload" href="chrome3d.js">
-    <link rel="modulepreload" href="hero3d.js">
-    <link rel="modulepreload" href="asterisks3d.js">
-    <link rel="preload" as="fetch" href="assets/hello/H.bin" crossorigin>
-    <link rel="preload" as="fetch" href="assets/hello/E.bin" crossorigin>
-    <link rel="preload" as="fetch" href="assets/hello/L.bin" crossorigin>
-    <link rel="preload" as="fetch" href="assets/hello/O.bin" crossorigin>
-    <link rel="preload" as="fetch" href="assets/hello/ast.bin" crossorigin>
-    <link rel="preload" as="image" href="assets/hello/marble.webp" crossorigin>
-    <link rel="preload" as="image" href="assets/hello/E-fur.png" crossorigin>
-    <script src="site.js" defer></script>
+<link rel="icon" href="photos/favicon.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap">
+<link rel="stylesheet" href="home.css">
+<script src="home.js" defer></script>
 </head>
 <body>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <symbol id="ast" viewBox="0 0 100 100"><path fill="currentColor" d="M35.5 97.7 10.8 82.6 32.4 56.8 0 50.2 8.1 22.4 39 35.5 35.5 2.3 64.5 2.3 61 35.5 91.9 22.4 100 50.2 67.6 56.8 89.2 82.6 64.5 97.7 49.8 69.1Z"/></symbol>
-        <symbol id="arrow-l" viewBox="0 0 64 20"><path d="M63 10H2M11 1 2 10l9 9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-        <symbol id="arrow-r" viewBox="0 0 64 20"><path d="M1 10h61M53 1l9 9-9 9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    </svg>
-    <a class="skip mono" href="#main">Skip to content</a>
-
-    <nav class="nav mono" aria-label="Main">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="works.html">My Works</a>
-        <a href="research.html">My Research</a>
-        <a href="path.html">My Path</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        </button>
-    </nav>
-
-    <main id="main">
-        <section class="hero" aria-labelledby="heroTitle">
-            <canvas class="hero-3d" aria-hidden="true"></canvas>
-            <div class="hero-copy">
-                <h1 id="heroTitle" class="display hero-title hero-title--name" aria-label="İdil Kale">IDIL KALE</h1>
-                <p class="hero-sub hero-sub--role mono">UI/UX &amp; Product Designer · Human-AI Interaction Researcher</p>
-                <p class="hero-statement">I like figuring out how things work.<br>And making them work for people.</p>
-                <a class="scroll-cue" href="#intro" aria-label="Scroll down to read more">
-                    <span class="mono">Scroll</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
-            </div>
-            <div class="hero-hello" aria-hidden="true">
-                <img class="hello-poster" src="assets/hello/poster-wide.webp" alt="" fetchpriority="high" elementtiming="hello">
-            </div>
-        </section>
-
-        <div class="band statement" id="intro">
-            <span class="asterisk asterisk--a" aria-hidden="true"><svg><use href="#ast"/></svg></span>
-            <p>I study how <em>people</em> and <em>AI</em> understand each other, and design products people can <em>trust</em>.</p>
-            <span class="circle" aria-hidden="true"></span>
-        </div>
-
-        <section class="section" aria-labelledby="shortTitle">
-            <div class="wrap">
-                <p class="section-kicker mono">My work, in three parts</p>
-                <h2 id="shortTitle" class="display section-title">The short<br>version</h2>
-                <div class="rows">
-                    <div class="row">
-                        <h3 class="display row-title">What I do</h3>
-                        <div>
-                            <p class="row-text">I design digital products, and lately I'm most curious about the moments where people and AI meet. Some days that means sitting in on a usability test and watching where someone gets stuck. Other days it means figuring out how a system can earn someone's trust instead of just asking for it.</p>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <h3 class="display row-title">How I do it</h3>
-                        <div>
-                            <p class="row-text">Research shows me where people get stuck. Design is my best guess at getting them unstuck. Testing tells me if I was right, and then I go around again. Having studied both computer science and visual design, I feel at home on both sides of that loop.</p>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <h3 class="display row-title">Why it matters</h3>
-                        <div>
-                            <p class="row-text">AI is moving into the tools we use every day. It's not about making it smarter; it's about making sure people still feel in charge. For me, that means being honest about what the system is doing, and respectful when someone wants to do things their own way.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section section--tight-top" aria-labelledby="skillsTitle">
-            <div class="wrap">
-                <h2 id="skillsTitle" class="display section-title">Essential skills:</h2>
-                <p class="section-lead">Four things I do, and the projects that show it.</p>
-                <div class="skill-tabs" role="tablist" aria-label="Skills" data-tabs>
-                    <button type="button" class="skill-tab" role="tab" id="sk-t1" aria-controls="sk-p1" aria-selected="true"><span class="mono">01</span><span class="display">Research</span></button>
-                    <button type="button" class="skill-tab" role="tab" id="sk-t2" aria-controls="sk-p2" aria-selected="false" tabindex="-1"><span class="mono">02</span><span class="display">Design</span></button>
-                    <button type="button" class="skill-tab" role="tab" id="sk-t3" aria-controls="sk-p3" aria-selected="false" tabindex="-1"><span class="mono">03</span><span class="display">Brand</span></button>
-                    <button type="button" class="skill-tab" role="tab" id="sk-t4" aria-controls="sk-p4" aria-selected="false" tabindex="-1"><span class="mono">04</span><span class="display">Build with AI</span></button>
-                </div>
-                <div>
-                    <div class="skill-panel" role="tabpanel" id="sk-p1" aria-labelledby="sk-t1" tabindex="0">
-                        <div>
-                            <p class="pull">Figuring out where people actually get stuck, before anyone opens Figma.</p>
-                            <p>Heuristic evaluations, accessibility audits, surveys, usability sessions, personas and journey maps. My favorite moment is when three people independently flag the same problem: that's when it stops being an opinion.</p>
-                        </div>
-                        <div>
-                            <p class="seen-in mono">Seen in</p>
-                            <div class="proofs">
-                                <a class="card" href="signature.html">
-                                    <div class="card-img"><img src="img/signature__picture-1536.webp" alt="" loading="lazy" srcset="img/signature__picture-800.webp 800w, img/signature__picture-1536.webp 1536w" sizes="(max-width: 640px) 90vw, 440px" width="1536" height="1024" decoding="async"></div>
-                                    <div class="card-body"><span class="card-name">SIGnature</span><span class="card-fact">27 survey participants and 9 usability sessions for the Arizona Science Center.</span><span class="card-cta mono">Read the case study →</span></div>
-                                </a>
-                                <a class="card" href="rts.html">
-                                    <div class="card-img"><img src="img/rts__pattern-1024.webp" alt="" loading="lazy" srcset="img/rts__pattern-800.webp 800w, img/rts__pattern-1024.webp 1024w" sizes="(max-width: 640px) 90vw, 440px" width="1024" height="1024" decoding="async"></div>
-                                    <div class="card-body"><span class="card-name">RTS Lab</span><span class="card-fact">Personas and journey maps for researchers, faculty and students.</span><span class="card-cta mono">Read the case study →</span></div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-panel" role="tabpanel" id="sk-p2" aria-labelledby="sk-t2" tabindex="0" hidden>
-                        <div>
-                            <p class="pull">Turning what I learned into screens people can just scan and go.</p>
-                            <p>Information architecture, flows, wireframes and high-fidelity UI. I care about the small things, like a label that finally makes sense, because that's usually where trust is won or lost.</p>
-                        </div>
-                        <div>
-                            <p class="seen-in mono">Seen in</p>
-                            <div class="proofs">
-                                <a class="card" href="signature.html">
-                                    <div class="card-img"><img src="img/signature__picture-1536.webp" alt="" loading="lazy" srcset="img/signature__picture-800.webp 800w, img/signature__picture-1536.webp 1536w" sizes="(max-width: 640px) 90vw, 440px" width="1536" height="1024" decoding="async"></div>
-                                    <div class="card-body"><span class="card-name">SIGnature</span><span class="card-fact">A rebuilt ticket flow, events page and home page for azscience.org.</span><span class="card-cta mono">Read the case study →</span></div>
-                                </a>
-                                <a class="card" href="unisphere.html">
-                                    <div class="card-img"><img src="img/unisphere__unisphere_mockup-1600.webp" alt="" loading="lazy" srcset="img/unisphere__unisphere_mockup-800.webp 800w, img/unisphere__unisphere_mockup-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 440px" width="1600" height="1095" decoding="async"></div>
-                                    <div class="card-body"><span class="card-name">UniSphere</span><span class="card-fact">A mobile app that helps international students find advice they can trust.</span><span class="card-cta mono">Read the case study →</span></div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-panel" role="tabpanel" id="sk-p3" aria-labelledby="sk-t3" tabindex="0" hidden>
-                        <div>
-                            <p class="pull">Giving an idea a face, a voice and a system that holds together.</p>
-                            <p>Logos, mascots, type, color, signage and the rules that keep them consistent from a business card to a website. A brand, for me, is a promise people can feel before they read anything.</p>
-                        </div>
-                        <div>
-                            <p class="seen-in mono">Seen in</p>
-                            <div class="proofs">
-                                <a class="card" href="rts.html">
-                                    <div class="card-img"><img src="img/rts__pattern-1024.webp" alt="" loading="lazy" srcset="img/rts__pattern-800.webp 800w, img/rts__pattern-1024.webp 1024w" sizes="(max-width: 640px) 90vw, 440px" width="1024" height="1024" decoding="async"></div>
-                                    <div class="card-body"><span class="card-name">RTS Lab</span><span class="card-fact">A full identity and digital presence for a research lab, built from scratch.</span><span class="card-cta mono">Read the case study →</span></div>
-                                </a>
-                                <a class="card" href="armoni.html">
-                                    <div class="card-img"><img src="img/armoni__idilkale-item-extra-1-1600.webp" alt="" loading="lazy" srcset="img/armoni__idilkale-item-extra-1-800.webp 800w, img/armoni__idilkale-item-extra-1-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 440px" width="1600" height="900" decoding="async"></div>
-                                    <div class="card-body"><span class="card-name">Armoni</span><span class="card-fact">A solo brand world: logo, mascot, stationery, signage and a website.</span><span class="card-cta mono">Read the case study →</span></div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="skill-panel" role="tabpanel" id="sk-p4" aria-labelledby="sk-t4" tabindex="0" hidden>
-                        <div>
-                            <p class="pull">Prototyping with the real thing, not just pictures of it.</p>
-                            <p>RAG pipelines, agents and the interaction patterns around them, plus Unity and VR when a problem needs a body. Building it myself is how I learn what the design really has to handle.</p>
-                        </div>
-                        <div>
-                            <p class="seen-in mono">Seen in</p>
-                            <div class="proofs">
-                                <a class="card" href="research.html#archie">
-                                    <div class="card-img"><img src="img/assets__archie-1280.webp" alt="Archie asking a learner what they think a highlighted passage argues, next to notes the learner owns" loading="lazy" srcset="img/assets__archie-800.webp 800w, img/assets__archie-1280.webp 1280w" sizes="(max-width: 640px) 90vw, 440px" width="1280" height="800" decoding="async"></div>
-                                    <div class="card-body"><span class="card-name">Archie</span><span class="card-fact">A learner-owned reading harness with a RAG bot I designed and built.</span><span class="card-cta mono">See the research →</span></div>
-                                </a>
-                                <a class="card" href="vr-lab.html">
-                                    <div class="card-img"><img src="img/vr_lab__lab1-1600.webp" alt="" loading="lazy" srcset="img/vr_lab__lab1-800.webp 800w, img/vr_lab__lab1-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 440px" width="1600" height="728" decoding="async"></div>
-                                    <div class="card-body"><span class="card-name">Multi-User VR Lab</span><span class="card-fact">A shared biology lab in Unity with networking and motion capture.</span><span class="card-cta mono">Read the case study →</span></div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    </div>
-            </div>
-        </section>
-
-        <section class="band band--round who" aria-label="People describe me as">
-            <span class="asterisk asterisk--a" aria-hidden="true"><svg><use href="#ast"/></svg></span>
-            <h2 class="display who-title" aria-hidden="true">Who I am</h2>
-            <div class="who-inner">
-                <p class="who-kicker mono">People describe me as..</p>
-                <div class="trait-stack" id="traitStack" aria-live="polite">
-                    <div class="trait is-on"><h3>Curious</h3><p>I’d rather ask one more question than ship one more screen. Most of my best design decisions started with someone saying, “wait, why does it work like that?”</p></div>
-                    <div class="trait" aria-hidden="true"><h3>Playful</h3><p>I always have something on the side that has nothing to do with work. Play is how I find ideas I would never find on purpose.</p></div>
-                    <div class="trait" aria-hidden="true"><h3>Detail-obsessed</h3><p>A label that finally makes sense, a button in the right place: small details are what make something feel right. I’ll happily spend an afternoon on one.</p></div>
-                    <div class="trait" aria-hidden="true"><h3>In-between</h3><p>I code like a designer and design like an engineer. Most of my work happens where those two meet.</p></div>
-                    <div class="trait" aria-hidden="true"><h3>Honest</h3><p>I’d rather hear “this doesn’t work” in a usability test than after launch, and I try to give feedback the same way: clearly, and kindly.</p></div>
-                </div>
-                <div class="trait-nav">
-                    <button type="button" id="traitPrev" aria-label="Previous trait"><svg><use href="#arrow-l"/></svg></button>
-                    <button type="button" id="traitNext" aria-label="Next trait"><svg><use href="#arrow-r"/></svg></button>
-                    <span class="mono" id="traitCount">01 / 05</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" aria-labelledby="offTitle">
-            <div class="wrap">
-                <p class="section-kicker mono">Outside the brief</p>
-                <h2 id="offTitle" class="display section-title">For fun</h2>
-                <p class="section-lead">Things I make without a brief. No client, no deadline.</p>
-                <div class="play-grid">
-                    <a class="play" href="friend.html">
-                        <div class="play-img"><img src="img/friend__cover-1200.webp" alt="" loading="lazy" srcset="img/friend__cover-800.webp 800w, img/friend__cover-1200.webp 1200w" sizes="(max-width: 640px) 90vw, 440px" width="1200" height="1600" decoding="async"></div>
-                        <span class="mono">E-waste sculpture</span><strong>Friend</strong>
-                    </a>
-                    <a class="play" href="digital-sun.html">
-                        <div class="play-img"><img src="img/digital-sun__new_coverphoto-1600.webp" alt="" loading="lazy" srcset="img/digital-sun__new_coverphoto-800.webp 800w, img/digital-sun__new_coverphoto-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 440px" width="1600" height="1000" decoding="async"></div>
-                        <span class="mono">Physical computing</span><strong>Digital Sun</strong>
-                    </a>
-                    <a class="play" href="crisis-type.html">
-                        <div class="play-img" style="background:var(--ink)"><img src="img/custom-ft__ccfontwhite-1600.webp" alt="" loading="lazy" style="object-fit:contain;padding:18px" srcset="img/custom-ft__ccfontwhite-800.webp 800w, img/custom-ft__ccfontwhite-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 440px" width="1600" height="2240" decoding="async"></div>
-                        <span class="mono">Experimental type</span><strong>Crisis Type</strong>
-                    </a>
-                    <a class="play" href="monogram.html">
-                        <div class="play-img"><img src="img/photos__monogram_new-1600.webp" alt="" loading="lazy" srcset="img/photos__monogram_new-800.webp 800w, img/photos__monogram_new-1600.webp 1600w" sizes="(max-width: 640px) 90vw, 440px" width="1600" height="1066" decoding="async"></div>
-                        <span class="mono">Typography</span><strong>Monogram</strong>
-                    </a>
-                </div>
-                <p style="margin-top:28px"><a class="text-link mono" href="works.html#side-projects">All side projects →</a></p>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="wrap">
-            <p class="section-kicker mono" style="color:#bdb6b1">Hiring, collaborating, or just curious?</p>
-            <h2 class="display say-hi">Say hi<span>*</span></h2>
-            <div class="footer-links">
-                <a class="pill mono" href="mailto:idilkale2000@hotmail.com">Email</a>
-                <a class="pill mono" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a class="pill mono" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume ↗</a>
-            </div>
-            <div class="footer-base mono"><span>© 2026 İdil Kale</span><span>Making things work for people</span></div>
-        </div>
-    </footer>
-    <a class="to-top" id="toTop" href="#main" aria-label="Back to top"><svg viewBox="0 0 26 30"><path d="M13 29V2M2 13 13 2l11 11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="works.html">Work</a><a href="research.html">Research</a><a href="path.html">Path</a></nav>
+</header>
+<main id="main">
+<section class="hero" aria-label="Introduction">
+<div class="hero-top"><h1 aria-label="İdil Kale"><svg class="name-art" viewBox="30 0 3817 760" aria-hidden="true" focusable="false"><path fill="currentColor" d="M78 380Q77 354 73 330Q69 310 61.5 287.5Q54 265 39 250H218Q231 257 241 270Q250 281 257.0 298.5Q264 316 264 342Q264 374 260.5 397.5Q257 421 252.5 442.0Q248 463 244.5 485.0Q241 507 241 537Q241 571 244.0 597.5Q247 624 251.0 648.0Q255 672 258.0 696.0Q261 720 261 750H39Q39 695 45.0 648.0Q51 601 58.5 557.5Q66 514 72.0 471.0Q78 428 78 380ZM30 119Q30 102 39.0 88.0Q48 74 63.0 63.0Q78 52 98.5 46.0Q119 40 142 40Q165 40 185.0 46.0Q205 52 220.0 63.0Q235 74 244.0 88.0Q253 102 253 119Q253 135 244.0 149.5Q235 164 220.0 175.0Q205 186 185.0 192.0Q165 198 142 198Q119 198 98.5 192.0Q78 186 63.0 175.0Q48 164 39.0 149.5Q30 135 30 119Z M670 679Q670 702 659 719Q651 735 631.0 747.5Q611 760 573 760Q527 760 482.5 745.5Q438 731 403.0 699.5Q368 668 346.0 617.5Q324 567 324 494Q324 435 341.0 389.5Q358 344 386.0 313.0Q414 282 449.5 266.0Q485 250 521 250H619Q659 250 688.0 262.0Q717 274 739 292Q742 244 742 194Q742 143 736.0 106.5Q730 70 723 47Q714 19 703 0H882Q895 11 905 30Q914 46 921.0 72.0Q928 98 928 137Q928 194 917.0 268.0Q906 342 906 431Q906 465 907.5 489.5Q909 514 911.0 534.5Q913 555 915.5 574.5Q918 594 920.0 618.0Q922 642 923.5 673.5Q925 705 925 750H703Q703 656 700.5 573.0Q698 490 687.5 427.5Q677 365 657.0 328.5Q637 292 602 292Q587 292 573.5 304.0Q560 316 550.5 337.0Q541 358 535.5 385.5Q530 413 530 445Q530 508 546.0 552.5Q562 597 584.5 625.0Q607 653 631.0 666.0Q655 679 670 679Z M1036 380Q1035 354 1031 330Q1027 310 1019.5 287.5Q1012 265 997 250H1176Q1189 257 1199 270Q1208 281 1215.0 298.5Q1222 316 1222 342Q1222 374 1218.5 397.5Q1215 421 1210.5 442.0Q1206 463 1202.5 485.0Q1199 507 1199 537Q1199 571 1202.0 597.5Q1205 624 1209.0 648.0Q1213 672 1216.0 696.0Q1219 720 1219 750H997Q997 695 1003.0 648.0Q1009 601 1016.5 557.5Q1024 514 1030.0 471.0Q1036 428 1036 380ZM988 119Q988 102 997.0 88.0Q1006 74 1021.0 63.0Q1036 52 1056.5 46.0Q1077 40 1100 40Q1123 40 1143.0 46.0Q1163 52 1178.0 63.0Q1193 74 1202.0 88.0Q1211 102 1211 119Q1211 135 1202.0 149.5Q1193 164 1178.0 175.0Q1163 186 1143.0 192.0Q1123 198 1100 198Q1077 198 1056.5 192.0Q1036 186 1021.0 175.0Q1006 164 997.0 149.5Q988 135 988 119Z M1321 195Q1320 157 1316 120Q1312 89 1304.5 56.0Q1297 23 1282 0H1461Q1474 11 1484 30Q1493 47 1500.0 73.0Q1507 99 1507 138Q1507 166 1503.5 199.0Q1500 232 1495.5 268.5Q1491 305 1487.5 346.0Q1484 387 1484 431Q1484 465 1485.5 489.5Q1487 514 1489.0 534.5Q1491 555 1494.0 574.5Q1497 594 1499.0 618.0Q1501 642 1502.5 673.5Q1504 705 1504 750H1282Q1282 667 1288.0 596.5Q1294 526 1301.5 460.5Q1309 395 1315.0 330.5Q1321 266 1321 195Z  M2337 636Q2337 652 2336.5 669.0Q2336 686 2337.5 700.0Q2339 714 2342.5 723.0Q2346 732 2354 732Q2341 740 2323 746Q2307 751 2283.5 755.5Q2260 760 2228 760Q2173 760 2142.0 734.5Q2111 709 2111 665Q2111 641 2115.0 626.0Q2119 611 2123.5 599.0Q2128 587 2131.5 575.0Q2135 563 2135 546Q2135 531 2115.0 527.5Q2095 524 2068.0 522.5Q2041 521 2013.0 518.0Q1985 515 1970 502Q1971 526 1972.5 543.0Q1974 560 1976.0 574.0Q1978 588 1980.5 602.0Q1983 616 1985.0 635.0Q1987 654 1988.0 681.5Q1989 709 1989 750H1767Q1767 667 1773.0 604.5Q1779 542 1786.5 486.0Q1794 430 1800.0 373.0Q1806 316 1806 245Q1806 194 1800.0 157.5Q1794 121 1787 97Q1778 69 1767 50H1946Q1959 61 1969 80Q1978 97 1985.0 123.0Q1992 149 1992 188Q1992 240 1982.0 301.0Q1972 362 1970 440Q1984 426 2008.0 418.0Q2032 410 2055.0 402.0Q2078 394 2095.0 381.5Q2112 369 2112 346Q2112 324 2110.0 306.5Q2108 289 2105 276Q2102 262 2098 250H2286Q2293 258 2298 271Q2303 282 2306.5 299.0Q2310 316 2310 340Q2310 382 2293.0 405.0Q2276 428 2249.5 439.0Q2223 450 2190.5 452.0Q2158 454 2126 454Q2107 454 2086.5 454.5Q2066 455 2049.0 456.5Q2032 458 2021.5 461.5Q2011 465 2011 471Q2011 479 2038 477Q2052 477 2071.0 476.5Q2090 476 2113 476Q2149 476 2188.5 481.0Q2228 486 2261.0 502.5Q2294 519 2315.5 550.5Q2337 582 2337 636Z M2653 633Q2653 659 2662.5 676.0Q2672 693 2683 704Q2695 717 2712 724Q2698 734 2676 742Q2657 749 2627.5 754.5Q2598 760 2554 760Q2488 760 2451.0 726.0Q2414 692 2414 641Q2414 594 2437.5 561.0Q2461 528 2496.5 503.5Q2532 479 2574.0 460.5Q2616 442 2654.0 425.0Q2692 408 2720.5 390.0Q2749 372 2756 348Q2749 322 2732.5 306.5Q2716 291 2687 291Q2654 291 2642.0 303.5Q2630 316 2628.5 333.0Q2627 350 2631.5 367.5Q2636 385 2636 396Q2612 408 2588 417Q2566 425 2540.5 431.5Q2515 438 2491 438Q2459 438 2436.5 423.0Q2414 408 2414 366Q2414 343 2424.5 322.5Q2435 302 2456.5 285.5Q2478 269 2511.0 259.5Q2544 250 2590 250H2721Q2769 250 2807.5 265.5Q2846 281 2873.0 309.0Q2900 337 2914.5 374.5Q2929 412 2929 457Q2929 523 2933.5 566.5Q2938 610 2944.0 641.0Q2950 672 2954.5 694.5Q2959 717 2959 741V750H2811Q2766 750 2749.5 728.5Q2733 707 2733 673Q2733 653 2738.0 622.0Q2743 591 2749.0 554.0Q2755 517 2760.0 478.0Q2765 439 2764 404Q2754 429 2735.0 453.5Q2716 478 2698.0 505.5Q2680 533 2666.5 564.0Q2653 595 2653 633Z M3058 195Q3057 157 3053 120Q3049 89 3041.5 56.0Q3034 23 3019 0H3198Q3211 11 3221 30Q3230 47 3237.0 73.0Q3244 99 3244 138Q3244 166 3240.5 199.0Q3237 232 3232.5 268.5Q3228 305 3224.5 346.0Q3221 387 3221 431Q3221 465 3222.5 489.5Q3224 514 3226.0 534.5Q3228 555 3231.0 574.5Q3234 594 3236.0 618.0Q3238 642 3239.5 673.5Q3241 705 3241 750H3019Q3019 667 3025.0 596.5Q3031 526 3038.5 460.5Q3046 395 3052.0 330.5Q3058 266 3058 195Z M3304 665Q3304 641 3309.5 614.5Q3315 588 3322.0 556.0Q3329 524 3334.5 483.5Q3340 443 3340 392Q3339 364 3335 337Q3332 314 3325.0 290.5Q3318 267 3304 250H3715Q3739 250 3762.0 256.5Q3785 263 3804.0 277.0Q3823 291 3834.5 314.5Q3846 338 3846 373Q3846 418 3817.0 438.0Q3788 458 3739 458H3548H3504Q3504 469 3503.5 480.0Q3503 491 3503 504Q3503 547 3509.5 584.5Q3516 622 3528.0 649.5Q3540 677 3557.5 692.5Q3575 708 3599 708Q3622 708 3634.0 692.5Q3646 677 3646 649Q3646 628 3642.5 613.5Q3639 599 3634 589Q3629 578 3622 571Q3636 559 3655 549Q3671 541 3693.0 534.5Q3715 528 3743 528Q3770 528 3789.5 536.0Q3809 544 3822.0 558.0Q3835 572 3841.0 590.5Q3847 609 3847 630Q3847 664 3834.0 687.0Q3821 710 3801.0 724.0Q3781 738 3758.5 744.0Q3736 750 3716 750H3375Q3354 750 3340.5 741.5Q3327 733 3318.5 720.5Q3310 708 3307.0 693.0Q3304 678 3304 665ZM3545 416H3549Q3564 416 3578.0 415.0Q3592 414 3603.0 409.0Q3614 404 3621.0 394.0Q3628 384 3628 365Q3628 354 3624.0 341.5Q3620 329 3613.5 318.0Q3607 307 3597.0 299.5Q3587 292 3575 292Q3561 292 3549.5 296.5Q3538 301 3529.5 314.5Q3521 328 3515.0 352.5Q3509 377 3506 416Z"/></svg></h1><div class="hero-intro"><p class="hero-sentence">I like figuring out how things&nbsp;work.</p><p class="hero-sentence">And making them work for&nbsp;people.</p><p class="hero-role"><span>UI/UX &amp; Product Designer</span><span>Human-AI Interaction Researcher</span></p></div></div>
+<div class="hero-bottom"><p>Selected work</p><a href="works.html">All work</a></div>
+</section>
+<section class="work" id="work" aria-label="Selected work">
+<div class="project-grid">
+<a class="project" href="signature.html"><div class="project-image"><img src="img/cards/signature-1.webp" alt="Arizona Science Center homepage, events and ticketing redesign" loading="lazy" decoding="async"><img class="alternate" src="img/cards/signature-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="project-copy"><h3>Arizona Science Center</h3><p class="project-type">SIGnature · UX research &amp; redesign</p><p class="project-description">All nine testers finished, yet almost every session stalled in a ticket flow with no explanation. We split it into four clear steps with a cart that stays in view.</p></div></a>
+<a class="project" href="rts.html"><div class="project-image"><img src="img/cards/rts-1.webp" alt="Responsible Technology and Society Lab's redesigned website" loading="lazy" decoding="async"><img class="alternate" src="img/cards/rts-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="project-copy"><h3>RTS Lab</h3><p class="project-type">Brand identity &amp; UX/UI</p><p class="project-description">A research lab with no real identity and an outdated site. One brand language, carried into the UI and a working prototype.</p></div></a>
+<a class="project" href="armoni.html"><div class="project-image"><img src="img/cards/armoni-1.webp" alt="Armoni brand identity across stationery and printed materials" loading="lazy" decoding="async"><img class="alternate" src="img/cards/armoni-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="project-copy"><h3>Armoni</h3><p class="project-type">Brand &amp; identity design</p><p class="project-description">One visual system, built solo, that holds together on packaging, signage, print and a website.</p></div></a>
+</div><div class="work-end"><a class="text-link" href="works.html">View all work</a></div>
+</section>
+<section class="play" id="side-projects" aria-labelledby="play-heading">
+<div class="hero-bottom side-head"><h2 id="play-heading">Side projects</h2><a href="works.html#side-projects">All side projects</a></div>
+<div class="project-grid">
+<a class="project project--side" href="friend.html"><div class="project-image"><img src="img/friend__cover-1200.webp" alt="Friend, a small alien sculpture made from broken electronics" loading="lazy" decoding="async"><img class="alternate" src="img/friend__touch-1200.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="project-copy"><h3>Friend</h3><p class="project-type">E-waste sculpture · 2025</p><p class="project-description">A small alien built from broken electronics, made with a friend.</p></div></a>
+<a class="project project--side" href="digital-sun.html"><div class="project-image"><img src="img/digital-sun__new_coverphoto-1600.webp" alt="A glowing digital sun" loading="lazy" decoding="async"><img class="alternate" src="img/digital-sun__touchdesigner-1200.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="project-copy"><h3>Digital Sun</h3><p class="project-type">Physical computing · 2024</p><p class="project-description">Arduino and TouchDesigner, translating light into motion.</p></div></a>
+<a class="project project--side" href="catastrophe.html"><div class="project-image"><img src="img/catastrophe__1-1600.webp" alt="An image from the Catastrophe generative series" loading="lazy" decoding="async"><img class="alternate" src="img/catastrophe__12-1600.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><div class="project-copy"><h3>Catastrophe</h3><p class="project-type">Generative art · 2024</p><p class="project-description">A curated generative image series about tension and contrast.</p></div></a>
+</div>
+</section>
+<section class="about-short" aria-labelledby="about-heading">
+<h2 class="section-label" id="about-heading">About</h2>
+<div>
+<p>I design digital products, and lately I'm most curious about the moments where people and AI meet. Research shows me where people get stuck, design is my best guess at getting them unstuck, and having studied both computer science and visual design, I feel at home on both sides of that loop.</p>
+<div class="about-links"><a class="text-link" href="research.html">Research</a><a class="text-link" href="path.html">Path</a><a class="text-link" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume</a></div>
+</div>
+</section>
+</main>
+<footer class="contact" id="contact">
+<div class="contact-top"><p>Hiring, collaborating, or just curious?</p><div class="contact-links"><a class="text-link" href="mailto:idilkale2000@hotmail.com">Email</a><a class="text-link" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn</a><a class="text-link" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume</a></div></div>
+<h2 class="contact-title"><a href="mailto:idilkale2000@hotmail.com">Say hi*</a></h2>
+<div class="footer-base"><p>© 2026 İdil Kale</p><p>Making things work for people</p><a href="#main">Back to top</a></div>
+</footer>
 </body>
 </html>

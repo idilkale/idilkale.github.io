@@ -6,41 +6,33 @@
     <title>SIGnature · İdil Kale</title>
     <meta name="description" content="SIGnature: a UX audit and redesign of azscience.org, the site families, students and tourists use to plan visits to the Arizona Science Center.">
     <link rel="icon" type="image/png" href="photos/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=League+Gothic&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-    <script>/* apply the saved theme before anything paints */try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet">
+    <script>document.documentElement.dataset.theme='light'</script>
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="theme.css">
-    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-    <script type="module" src="asterisks3d.js"></script>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="case.css">
     <script src="site.js" defer></script>
+    <script src="home.js" defer></script>
+    <script src="case.js" defer></script>
 </head>
-<body>
+<body class="case">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="ast" viewBox="0 0 100 100"><path fill="currentColor" d="M35.5 97.7 10.8 82.6 32.4 56.8 0 50.2 8.1 22.4 39 35.5 35.5 2.3 64.5 2.3 61 35.5 91.9 22.4 100 50.2 67.6 56.8 89.2 82.6 64.5 97.7 49.8 69.1Z"/></symbol>
     </svg>
-    <a class="skip mono" href="#main">Skip to content</a>
-    <nav class="nav mono" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="works.html" aria-current="page">My Works</a>
-        <a href="research.html">My Research</a>
-        <a href="path.html">My Path</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        </button>
-    </nav>
+    <a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="works.html" aria-current="page">Work</a><a href="research.html">Research</a><a href="path.html">Path</a></nav>
+</header>
 
     <main id="main">
         <!-- ===== Intro ===== -->
         <header class="cs-hero">
             <div class="wrap">
-                <p class="crumbs mono"><a href="works.html">← My works</a><span>/ 02</span></p>
+                <p class="crumbs mono"><a href="works.html">← Work</a><span>/ 02</span></p>
                 <p class="cs-kicker mono">UX research &amp; redesign · Fall 2025</p>
                 <h1 class="display cs-title">SIGnature</h1>
-                <p class="cs-hook">Planning a family trip to a science museum shouldn't feel like a puzzle. We audited azscience.org and rebuilt the pages where people kept getting stuck.</p>
+                <p class="cs-hook">A family trip to a science museum shouldn't start with a puzzle. We found where azscience.org lost people, and rebuilt those pages.</p>
                 <dl class="cs-meta">
                     <div><dt>Timeline</dt><dd>Fall 2025 · Arizona State University</dd></div>
                     <div><dt>My role</dt><dd>UX Researcher &amp; Designer</dd></div>
@@ -51,12 +43,12 @@
         </header>
 
         <div class="wrap">
-            <figure class="cs-cover"><img src="img/signature__mockup-1402.webp" alt="Redesigned SIGnature screens for the Arizona Science Center" fetchpriority="high" srcset="img/signature__mockup-800.webp 800w, img/signature__mockup-1402.webp 1402w" sizes="(max-width: 1320px) 100vw, 1200px" width="1402" height="1122" decoding="async"></figure>
+            <figure class="cs-cover cs-cover--browser browser"><div class="browser-bar"><i></i><i></i><i></i><span>azscience.org</span></div><div class="browser-screen"><img src="img/signature-screens/hi-home.webp" alt="Arizona Science Center redesigned homepage" fetchpriority="high" decoding="async"></div></figure>
         </div>
 
         <!-- ===== Problem / Solution ===== -->
         <section class="band ps" aria-label="Problem and solution">
-            <span class="asterisk" aria-hidden="true"><svg><use href="#ast"/></svg></span>
+            
             <div class="wrap ps-grid">
                 <div>
                     <p class="mono">The problem</p>
@@ -84,103 +76,79 @@
         <!-- ===== Story ===== -->
         <div class="wrap">
             <section class="cs-sec" aria-labelledby="s1">
-                <div class="cs-sec-label"><span class="mono">01</span><h2 id="s1" class="display">Overview</h2></div>
+                <div class="cs-sec-label"><span class="mono">01</span><h2 id="s1" class="display">Context</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Planning a visit shouldn't feel this hard</h3>
-                    <p>azscience.org is how most people plan their visit to the Arizona Science Center. The three of us ran a full UX audit and rebuilt the pages where people kept getting stuck, so the site would finally be clear enough to just scan and go.</p>
+                    <p>Most people plan their trip on azscience.org. We audited it and rebuilt the pages where people kept getting stuck.</p>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s2">
                 <div class="cs-sec-label"><span class="mono">02</span><h2 id="s2" class="display">Heuristic evaluation</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Where the site breaks down</h3>
-                    <p>Each of us went through the site on our own using Nielsen's heuristics, and we flagged the exact same critical issues at the exact same severity. That's when we knew the problems weren't just our opinion.</p>
-                    <div class="findings">
-                        <article class="finding"><span class="sev sev--critical">Critical</span><h4>“Buy Tickets” leads nowhere</h4><p>The nav item takes users to a page with no way to purchase. Exhibition selections redirect without explanation.</p></article>
-                        <article class="finding"><span class="sev sev--critical">Critical</span><h4>No guidance after redirects</h4><p>During ticket purchasing, users are never told what's happening, so they get lost mid-flow.</p></article>
-                        <article class="finding"><span class="sev">Major</span><h4>Two navigation systems</h4><p>Two competing nav bars behave differently on every page, breaking consistency and predictability.</p></article>
-                        <article class="finding"><span class="sev">Major</span><h4>Events are buried</h4><p>Event content is hard to find and scan, even though users ranked events as a top priority.</p></article>
-                    </div>
-                    <div class="cs-actions"><a class="pill mono" href="SIGnature/SIGnature%20Usability%20Recommendations-2.pdf" target="_blank" rel="noopener">Full heuristic report (PDF) ↗</a></div>
+                    <p>Three of us reviewed it separately and flagged the same issues at the same severity.</p>
+                    <div class="issues"><article class="issue"><span class="sev sev--critical">Critical</span><h4>“Buy Tickets” leads nowhere</h4><p>The nav item opens a page with no way to buy.</p></article><article class="issue"><span class="sev sev--critical">Critical</span><h4>No guidance after redirects</h4><p>Pick Pompeii, land on General Admission, no explanation.</p></article><article class="issue"><span class="sev">Major</span><h4>Two navigation systems</h4><p>Two nav bars that behave differently on every page.</p></article><article class="issue"><span class="sev">Major</span><h4>Events are buried</h4><p>The thing people wanted most was the hardest to find.</p></article></div>
+                    <p class="cs-actions"><a class="text-link" href="SIGnature/SIGnature%20Usability%20Recommendations-2.pdf" target="_blank" rel="noopener">Full report (PDF)</a></p>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s3">
                 <div class="cs-sec-label"><span class="mono">03</span><h2 id="s3" class="display">User research</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">What people told us</h3>
-                    <p>Between the survey and nine moderated usability sessions, we kept hearing the same story: people were curious to explore, but friction wore them down, and nobody walked away feeling confident.</p>
-                    <div class="quotes">
-                        <blockquote class="quote"><p>“I couldn't figure out how to actually buy a ticket. I kept getting sent to pages that didn't let me purchase anything.”</p><cite>Survey participant · Ticket flow</cite></blockquote>
-                        <blockquote class="quote"><p>“I wanted to see what events were happening, but I couldn't find them without digging through the whole site.”</p><cite>Survey participant · Event discovery</cite></blockquote>
-                        <blockquote class="quote quote--band"><p>Every participant hit friction trying to buy a ticket, and not one of them felt confident afterward.</p><cite>Research synthesis · 27 surveys + 9 usability tests</cite></blockquote>
-                    </div>
+                    <p class="callout">“I couldn't figure out how to actually buy a ticket.”</p>
+                    <ul class="chips"><li>27 survey responses</li><li>9 moderated sessions</li><li>Ticket flow</li><li>Event discovery</li></ul>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s4">
-                <div class="cs-sec-label"><span class="mono">04</span><h2 id="s4" class="display">Accessibility audit</h2></div>
+                <div class="cs-sec-label"><span class="mono">04</span><h2 id="s4" class="display">Accessibility</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">One profile at a time isn't enough</h3>
-                    <p>We ran WAVE and WCAG-informed manual checks. The site does have an accessibility menu, but it only lets you pick one profile at a time.</p>
-                    <p class="callout">People's needs overlap. Forcing one choice locks out the exact people the feature was built for.</p>
+                    <p>The accessibility menu lets you pick only one profile. People's needs overlap, so one choice locks out the people it was built for.</p>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s5">
                 <div class="cs-sec-label"><span class="mono">05</span><h2 id="s5" class="display">Personas</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Three journeys, one broken site</h3>
-                    <p>The patterns in our survey responses shaped three personas. Each wanted something different from the site, but they all ran into the same walls.</p>
-                    <div class="strip" tabindex="0" aria-label="Personas, scroll sideways">
-                        <figure><div class="frame"><img src="img/signature__persona1-1600.webp" alt="Persona: Alex Martinez, the efficient ticket planner" loading="lazy" srcset="img/signature__persona1-800.webp 800w, img/signature__persona1-1600.webp 1600w" sizes="(max-width: 640px) 80vw, 560px" width="1600" height="900" decoding="async"></div><figcaption class="mono">Alex · The efficient ticket planner</figcaption></figure>
-                        <figure><div class="frame"><img src="img/signature__persona2-1600.webp" alt="Persona: Maya Thompson, the event explorer" loading="lazy" srcset="img/signature__persona2-800.webp 800w, img/signature__persona2-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="900" decoding="async"></div><figcaption class="mono">Maya · The event explorer</figcaption></figure>
-                        <figure><div class="frame"><img src="img/signature__persona3-1600.webp" alt="Persona: Jordan Lee, the curious learner" loading="lazy" srcset="img/signature__persona3-800.webp 800w, img/signature__persona3-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="900" decoding="async"></div><figcaption class="mono">Jordan · The curious learner</figcaption></figure>
-                    </div>
-                    <p class="strip-hint mono">Scroll sideways →</p>
+                    <div class="screens"><div class="screens-track"><figure class="persona"><img src="img/signature__persona1-1600.webp" alt="Persona: Alex · the efficient ticket planner" loading="lazy" decoding="async"><figcaption>Alex · the efficient ticket planner</figcaption></figure><figure class="persona"><img src="img/signature__persona2-1600.webp" alt="Persona: Maya · the event explorer" loading="lazy" decoding="async"><figcaption>Maya · the event explorer</figcaption></figure><figure class="persona"><img src="img/signature__persona3-1600.webp" alt="Persona: Jordan · the curious learner" loading="lazy" decoding="async"><figcaption>Jordan · the curious learner</figcaption></figure></div></div>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s6">
                 <div class="cs-sec-label"><span class="mono">06</span><h2 id="s6" class="display">Usability testing</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Completion hid the friction</h3>
-                    <p>All nine people finished their tasks, but almost every session hit the same walls: scrolling to the footer for basic info, clicking sidebar items that did nothing, or being sent through a ticket flow with zero explanation.</p>
-                    <p class="callout">Finishing a task didn't mean the experience worked. People admitted far more uncertainty afterward than their think-aloud let on.</p>
+                    <p class="big-stat"><b>9 / 9</b> finished their tasks, and almost every session still hit a dead end on the way.</p>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s7">
                 <div class="cs-sec-label"><span class="mono">07</span><h2 id="s7" class="display">Redesign</h2></div>
                 <div class="cs-body">
-                    <h3 class="cs-headline">Three pages, rebuilt from research</h3>
-                    <p>Every change came straight out of what we found in testing: a clearer hierarchy, fewer dead ends, and a next step that's always obvious.</p>
-                    <div class="screens">
-                        <article class="card"><div class="card-img"><img src="img/signature__home-1440.webp" alt="Redesigned homepage" loading="lazy" srcset="img/signature__home-800.webp 800w, img/signature__home-1440.webp 1440w" sizes="(max-width: 640px) 90vw, 440px" width="1440" height="3533" decoding="async"></div><div class="card-body"><span class="card-name">Homepage</span><span class="card-fact">One stable navigation, direct ticket access, and content you can scan.</span></div></article>
-                        <article class="card"><div class="card-img"><img src="img/signature__tickets-payment-1440.webp" alt="Redesigned ticket flow" loading="lazy" srcset="img/signature__tickets-payment-800.webp 800w, img/signature__tickets-payment-1440.webp 1440w" sizes="(max-width: 640px) 90vw, 440px" width="1440" height="1881" decoding="async"></div><div class="card-body"><span class="card-name">Tickets</span><span class="card-fact">Four clear steps (date, admission, extras, review) with a persistent cart.</span></div></article>
-                        <article class="card"><div class="card-img"><img src="img/signature__events-1440.webp" alt="Redesigned events page" loading="lazy" srcset="img/signature__events-800.webp 800w, img/signature__events-1440.webp 1440w" sizes="(max-width: 640px) 90vw, 440px" width="1440" height="2925" decoding="async"></div><div class="card-body"><span class="card-name">Events</span><span class="card-fact">Featured cards, top-level filters and visible calls to action.</span></div></article>
-                    </div>
+                    <h3 class="cs-headline">From wireframe to final</h3>
+                    <p>Drag to compare the first wireframe with the final homepage.</p>
+                    <div class="compare" data-compare style="--pos:50%">
+<img src="img/signature-screens/hi-home.webp" alt="High-fidelity homepage" loading="lazy">
+<img class="compare-top" src="img/signature-screens/lo-home.webp" alt="Low-fidelity homepage wireframe" loading="lazy">
+<span class="compare-line" aria-hidden="true"></span>
+<span class="compare-tag compare-tag--l">Low fidelity</span><span class="compare-tag compare-tag--r">High fidelity</span>
+<input type="range" min="0" max="100" value="50" aria-label="Compare low and high fidelity homepage">
+</div>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s8">
-                <div class="cs-sec-label"><span class="mono">08</span><h2 id="s8" class="display">Prototype</h2></div>
+                <div class="cs-sec-label"><span class="mono">08</span><h2 id="s8" class="display">Ticket flow</h2></div>
                 <div class="cs-body">
-                    <h3 class="cs-headline">Try the redesign</h3>
-                    <p>A clickable walkthrough of all three pages. Go ahead and buy a ticket.</p>
-                    <div class="proto">
-                        <iframe src="SIGnature/signature_mockup/index.html" title="SIGnature interactive prototype" loading="lazy"></iframe>
-                        <div class="proto-bar"><span class="mono" style="color:var(--ink-soft)">Interactive prototype</span><a class="text-link mono" href="SIGnature/signature_mockup/index.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
-                    </div>
-                    <div class="cs-actions"><a class="pill mono" href="SIGnature/SIGnature%20Usability%20Recommendations-2.pdf" target="_blank" rel="noopener">Full recommendations deck (PDF) ↗</a></div>
+                    <h3 class="cs-headline">Always a clear next step</h3>
+                    <div class="flow flow--browser" data-flow>
+<div class="flow-stick"><div class="flow-browser" aria-hidden="true"><div class="browser-bar"><i></i><i></i><i></i><span>azscience.org</span></div><div class="flow-screens"><img src="img/signature-screens/hi-events.webp" alt=""><img src="img/signature-screens/hi-event-details.webp" alt=""><img src="img/signature-screens/hi-tickets.webp" alt=""><img src="img/signature-screens/hi-payment.webp" alt=""><img src="img/signature-screens/hi-confirmation.webp" alt=""></div></div></div>
+<ol class="flow-steps"><li><span class="flow-no">01</span><b>Find an event</b>Featured cards and filters at the top.</li><li><span class="flow-no">02</span><b>Read the details</b>Everything about the event, and one clear next step.</li><li><span class="flow-no">03</span><b>Pick tickets</b>Date, admission, extras: four steps, and the cart stays in view.</li><li><span class="flow-no">04</span><b>Pay</b>Your order summary never leaves the screen.</li><li><span class="flow-no">05</span><b>Done</b>A clear confirmation, with what to do next.</li></ol>
+</div>
                 </div>
             </section>
         </div>
 
         <!-- ===== Reflection ===== -->
         <section class="dark reflection" aria-labelledby="refTitle">
-            <span class="asterisk" aria-hidden="true"><svg><use href="#ast"/></svg></span>
+            
             <div class="wrap">
                 <p class="section-kicker mono">Reflection</p>
                 <h2 id="refTitle" class="display section-title">What this taught me</h2>
@@ -198,18 +166,11 @@
         </a>
     </main>
 
-    <footer class="site-footer">
-        <div class="wrap">
-            <p class="section-kicker mono" style="color:#bdb6b1">Hiring, collaborating, or just curious?</p>
-            <h2 class="display say-hi">Say hi<span>*</span></h2>
-            <div class="footer-links">
-                <a class="pill mono" href="mailto:idilkale2000@hotmail.com">Email</a>
-                <a class="pill mono" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a class="pill mono" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume ↗</a>
-            </div>
-            <div class="footer-base mono"><span>© 2026 İdil Kale</span><span>Making things work for people</span></div>
-        </div>
-    </footer>
+<footer class="contact" id="contact">
+<div class="contact-top"><p>Hiring, collaborating, or just curious?</p><div class="contact-links"><a class="text-link" href="mailto:idilkale2000@hotmail.com">Email</a><a class="text-link" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn</a><a class="text-link" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume</a></div></div>
+<h2 class="contact-title"><a href="mailto:idilkale2000@hotmail.com">Say hi*</a></h2>
+<div class="footer-base"><p>© 2026 İdil Kale</p><p>Making things work for people</p><a href="#main">Back to top</a></div>
+</footer>
     <a class="to-top" id="toTop" href="#main" aria-label="Back to top"><svg viewBox="0 0 26 30"><path d="M13 29V2M2 13 13 2l11 11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
 </body>
 </html>

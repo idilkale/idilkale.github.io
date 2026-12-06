@@ -1,6 +1,47 @@
 (function () {
     document.documentElement.classList.add('js');
 
+    /* ---------- sections and pictures drift in as they scroll into view ---------- */
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var revealSel = '.cs-hero .wrap > *, .cs-cover, .ps, .stats, .cs-sec-label, .cs-headline, .cs-body > p, .cs-body .cs-fig, .cs-body .figs, .cs-body .findings, .cs-body .strip, .cs-body .callout, .reflection .wrap > *, .next-project, .sel-card, .side-card, .about-inner > *, .section-title, .section-lead';
+        var toReveal = Array.prototype.slice.call(document.querySelectorAll(revealSel)).filter(function (el) {
+            return el.getBoundingClientRect().top > window.innerHeight * 0.9;   // what's already on screen just shows
+        });
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        toReveal.forEach(function (el, i) {
+            el.classList.add('reveal');
+            // neighbours in a row (cards) come in one after another
+            if (el.matches('.sel-card, .side-card')) el.style.transitionDelay = (i % 3) * 90 + 'ms';
+            io.observe(el);
+        });
+    }
+
+    /* ---------- header: hide while scrolling down, show again on the way up ---------- */
+    var nav = document.querySelector('.nav');
+    if (nav) {
+        var lastY = window.scrollY, ticking = false;
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () {
+                var y = window.scrollY, down = y > lastY;
+                if (Math.abs(y - lastY) > 6) {
+                    // keep it visible near the top, and whenever keyboard focus is inside it
+                    nav.classList.toggle('nav--hidden', down && y > 120 && !nav.contains(document.activeElement));
+                    lastY = y;
+                }
+                ticking = false;
+            });
+        }, { passive: true });
+        nav.addEventListener('focusin', function () { nav.classList.remove('nav--hidden'); });
+    }
+
     /* ---------- light / dark switch in the tab bar (remembered per browser) ---------- */
     var root = document.documentElement;
     document.querySelectorAll('.theme-toggle').forEach(function (btn) {

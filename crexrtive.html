@@ -6,32 +6,24 @@
     <title>creXRtive · İdil Kale</title>
     <meta name="description" content="creXRtive: visual identity and a research website for Sabancı University's Human–Computer Interaction lab.">
     <link rel="icon" type="image/png" href="photos/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=League+Gothic&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-    <script>/* apply the saved theme before anything paints */try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet">
+    <script>document.documentElement.dataset.theme='light'</script>
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="theme.css">
-    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-    <script type="module" src="asterisks3d.js"></script>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="case.css">
     <script src="site.js" defer></script>
+    <script src="home.js" defer></script>
+    <script src="case.js" defer></script>
 </head>
-<body>
+<body class="case">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="ast" viewBox="0 0 100 100"><path fill="currentColor" d="M35.5 97.7 10.8 82.6 32.4 56.8 0 50.2 8.1 22.4 39 35.5 35.5 2.3 64.5 2.3 61 35.5 91.9 22.4 100 50.2 67.6 56.8 89.2 82.6 64.5 97.7 49.8 69.1Z"/></symbol>
     </svg>
-    <a class="skip mono" href="#main">Skip to content</a>
-    <nav class="nav mono" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="works.html" aria-current="page">My Works</a>
-        <a href="research.html">My Research</a>
-        <a href="path.html">My Path</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        </button>
-    </nav>
+    <a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="works.html" aria-current="page">Work</a><a href="research.html">Research</a><a href="path.html">Path</a></nav>
+</header>
 
     <main id="main">
         <header class="cs-hero">
@@ -100,18 +92,11 @@
         </a>
     </main>
 
-    <footer class="site-footer">
-        <div class="wrap">
-            <p class="section-kicker mono" style="color:#bdb6b1">Hiring, collaborating, or just curious?</p>
-            <h2 class="display say-hi">Say hi<span>*</span></h2>
-            <div class="footer-links">
-                <a class="pill mono" href="mailto:idilkale2000@hotmail.com">Email</a>
-                <a class="pill mono" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a class="pill mono" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume ↗</a>
-            </div>
-            <div class="footer-base mono"><span>© 2026 İdil Kale</span><span>Making things work for people</span></div>
-        </div>
-    </footer>
+<footer class="contact" id="contact">
+<div class="contact-top"><p>Hiring, collaborating, or just curious?</p><div class="contact-links"><a class="text-link" href="mailto:idilkale2000@hotmail.com">Email</a><a class="text-link" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn</a><a class="text-link" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume</a></div></div>
+<h2 class="contact-title"><a href="mailto:idilkale2000@hotmail.com">Say hi*</a></h2>
+<div class="footer-base"><p>© 2026 İdil Kale</p><p>Making things work for people</p><a href="#main">Back to top</a></div>
+</footer>
     <a class="to-top" id="toTop" href="#main" aria-label="Back to top"><svg viewBox="0 0 26 30"><path d="M13 29V2M2 13 13 2l11 11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
 </body>
 </html>

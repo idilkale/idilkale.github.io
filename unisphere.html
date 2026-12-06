@@ -6,37 +6,29 @@
     <title>UniSphere · İdil Kale</title>
     <meta name="description" content="UniSphere: a mobile app for international students to connect, filter by university and program, and find advice they can trust before moving abroad.">
     <link rel="icon" type="image/png" href="photos/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=League+Gothic&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-    <script>/* apply the saved theme before anything paints */try{if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+    <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet">
+    <script>document.documentElement.dataset.theme='light'</script>
     <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="theme.css">
-    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-    <script type="module" src="asterisks3d.js"></script>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="case.css">
     <script src="site.js" defer></script>
+    <script src="home.js" defer></script>
+    <script src="case.js" defer></script>
 </head>
-<body>
+<body class="case">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <symbol id="ast" viewBox="0 0 100 100"><path fill="currentColor" d="M35.5 97.7 10.8 82.6 32.4 56.8 0 50.2 8.1 22.4 39 35.5 35.5 2.3 64.5 2.3 61 35.5 91.9 22.4 100 50.2 67.6 56.8 89.2 82.6 64.5 97.7 49.8 69.1Z"/></symbol>
     </svg>
-    <a class="skip mono" href="#main">Skip to content</a>
-    <nav class="nav mono" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="works.html" aria-current="page">My Works</a>
-        <a href="research.html">My Research</a>
-        <a href="path.html">My Path</a>
-        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-        </button>
-    </nav>
+    <a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="works.html" aria-current="page">Work</a><a href="research.html">Research</a><a href="path.html">Path</a></nav>
+</header>
 
     <main id="main">
         <header class="cs-hero">
             <div class="wrap">
-                <p class="crumbs mono"><a href="works.html">← My works</a><span>/ 05</span></p>
+                <p class="crumbs mono"><a href="works.html">← Work</a><span>/ 05</span></p>
                 <p class="cs-kicker mono">Mobile app &amp; UI/UX · 2022 – 2023</p>
                 <h1 class="display cs-title">UniSphere</h1>
                 <p class="cs-hook">Moving abroad for school is scary, and the best advice is scattered across random group chats. UniSphere gives students one place to find people who've been there.</p>
@@ -50,11 +42,11 @@
         </header>
 
         <div class="wrap">
-            <figure class="cs-cover"><img src="img/unisphere__unisphere_mockup-1600.webp" alt="UniSphere on a billboard" fetchpriority="high" srcset="img/unisphere__unisphere_mockup-800.webp 800w, img/unisphere__unisphere_mockup-1600.webp 1600w" sizes="(max-width: 1320px) 100vw, 1200px" width="1600" height="1095" decoding="async"></figure>
+            <figure class="cs-cover"><img src="img/cutouts/unisphere-main.webp" alt="UniSphere app screens showing student profiles and university advice" fetchpriority="high" decoding="async"></figure>
         </div>
 
         <section class="band ps" aria-label="Problem and solution">
-            <span class="asterisk" aria-hidden="true"><svg><use href="#ast"/></svg></span>
+            
             <div class="wrap ps-grid">
                 <div>
                     <p class="mono">The problem</p>
@@ -82,105 +74,61 @@
                 <div class="cs-sec-label"><span class="mono">01</span><h2 id="s1" class="display">Background</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Plenty of social apps, none for this</h3>
-                    <p>There are tons of social apps, but none built for students moving to a new city or country for school. Students heading abroad for Erasmus, an exchange, a master's or a PhD end up piecing things together from WhatsApp groups, Instagram pages and forums you can't search.</p>
-                    <p>We wanted to build something just for them.</p>
+                    <p>Students going abroad piece things together from group chats. We wanted one place built just for them.</p>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s2">
                 <div class="cs-sec-label"><span class="mono">02</span><h2 id="s2" class="display">Goals</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Less anxiety on arrival</h3>
-                    <ul class="ticks">
-                        <li>A community where international students support each other</li>
-                        <li>A place for practical questions: courses, housing, city life</li>
-                        <li>Filtering by country, city, university and major</li>
-                        <li>A clear, welcoming interface that reduces anxiety for new arrivals</li>
-                    </ul>
+                    <ul class="chips"><li>Students helping students</li><li>Practical questions</li><li>Filter by place and program</li><li>A calm, welcoming interface</li></ul>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s3">
                 <div class="cs-sec-label"><span class="mono">03</span><h2 id="s3" class="display">Research</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">What students told us they needed</h3>
-                    <p>We talked informally with students who'd studied abroad. The same needs kept coming up:</p>
-                    <ul class="ticks ticks--cols">
-                        <li>Reliable housing information</li>
-                        <li>Course recommendations and reviews</li>
-                        <li>Connecting with people before arriving</li>
-                        <li>Guidance on workload and expectations</li>
-                        <li>Emotional support and community</li>
-                    </ul>
-                    <p class="callout">So the feed had to be global, but filtered: by country, university and major, grouped by why you're going.</p>
+                    <ul class="chips"><li>Housing info</li><li>Course reviews</li><li>Meeting people early</li><li>Workload expectations</li><li>Community</li></ul>
+                    <p class="callout">So the feed had to be global, but filtered by country, university and major.</p>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s4">
                 <div class="cs-sec-label"><span class="mono">04</span><h2 id="s4" class="display">Concept</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Four paths, four feeds</h3>
-                    <p>We built the app around four pathways: Erasmus, Exchange, Master's and PhD. Each became its own section, separated visually and structurally, so a master's student mostly sees posts from other master's students and the feed feels relevant instead of generic.</p>
-                    <p>Short-term programs highlight social life and course choices; long-term paths focus on research, living arrangements and careers. Each section has its own accent color, all built on one shared Figma component system.</p>
-                    <figure class="cs-fig"><a class="frame" href="unisphere/va325.png" target="_blank" rel="noopener"><img src="img/unisphere__va325-1600.webp" alt="Full UniSphere prototype flow in Figma" loading="lazy" srcset="img/unisphere__va325-800.webp 800w, img/unisphere__va325-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="931" decoding="async"></a><figcaption class="cs-cap">The full Figma prototype flow · open full size ↗</figcaption></figure>
+                    <p>Erasmus, Exchange, Master's and PhD each get their own section and accent color, on one shared component system.</p>
+                    <figure class="cs-fig cs-fig--clear"><img src="img/cutouts/unisphere-hover.webp" alt="The full UniSphere prototype flow in Figma" loading="lazy" decoding="async"></figure>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s5">
                 <div class="cs-sec-label"><span class="mono">05</span><h2 id="s5" class="display">Features</h2></div>
                 <div class="cs-body">
-                    <h3 class="cs-headline">What's in the app</h3>
-                    <ul class="ticks">
-                        <li><strong>Four sections: Erasmus, Exchange, Master's, PhD</strong><span>You start in your own category, but can explore the others freely.</span></li>
-                        <li><strong>Advanced filtering</strong><span>By university, country or city, and department or major.</span></li>
-                        <li><strong>Community posts &amp; Q&amp;A</strong><span>Ask and answer questions, or share tips.</span></li>
-                        <li><strong>Profiles with purpose &amp; location</strong><span>Transparency makes interactions more trustworthy.</span></li>
-                        <li><strong>Figma component library</strong><span>Consistent icons, type, color and layouts across every screen.</span></li>
-                    </ul>
+                    <h3 class="cs-headline">Narrow it down, one step at a time</h3>
+                    <div class="flow" data-flow>
+<div class="flow-stick"><div class="flow-phone" aria-hidden="true"><img src="img/unisphere-screens/10-feed-filtered.webp" alt=""><img src="img/unisphere-screens/07-filter-country.webp" alt=""><img src="img/unisphere-screens/08-filter-university.webp" alt=""><img src="img/unisphere-screens/09-filter-major.webp" alt=""><img src="img/unisphere-screens/06-feed.webp" alt=""></div></div>
+<ol class="flow-steps"><li><span class="flow-no">01</span><b>Start from your path</b>The feed opens on your own category.</li><li><span class="flow-no">02</span><b>Pick a country</b>Only posts about where you are going.</li><li><span class="flow-no">03</span><b>Then a university</b>People who studied at that school.</li><li><span class="flow-no">04</span><b>Then a major</b>Advice from your exact program.</li><li><span class="flow-no">05</span><b>Read, ask, share</b>Tips from people who have done it.</li></ol>
+</div>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s6">
                 <div class="cs-sec-label"><span class="mono">06</span><h2 id="s6" class="display">Visual design</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">Why orange</h3>
-                    <p>We tested several palettes and read up on color psychology before landing on orange.</p>
-                    <ul class="ticks">
-                        <li>It reads as warm, energetic, optimistic and social</li>
-                        <li>It helps new arrivals feel welcome instead of anxious</li>
-                        <li>It stands apart from blue-dominated social platforms</li>
-                    </ul>
-                    <p style="margin-top:1.2em">Every category's accent fits within the shared styles, with clean hierarchy for mobile, high contrast for accessibility, and a friendly, minimal language.</p>
-                    <figure class="cs-fig"><div class="frame"><img src="img/unisphere__va325_figma_mockup_newnew-1600.webp" alt="UniSphere app screens" loading="lazy" srcset="img/unisphere__va325_figma_mockup_newnew-800.webp 800w, img/unisphere__va325_figma_mockup_newnew-1600.webp 1600w" sizes="(max-width: 960px) 100vw, 760px" width="1600" height="781" decoding="async"></div></figure>
+                    <p>Warm, social and welcoming, and different from the blue of most social apps.</p>
+                    <div class="screens"><div class="screens-track"><figure class="phone"><div class="phone-screen"><img src="img/unisphere-screens/01-sign-in.webp" alt="UniSphere: Sign in" loading="lazy" decoding="async"></div><figcaption>Sign in</figcaption></figure><figure class="phone"><div class="phone-screen"><img src="img/unisphere-screens/04-program-type.webp" alt="UniSphere: Pick your path" loading="lazy" decoding="async"></div><figcaption>Pick your path</figcaption></figure><figure class="phone"><div class="phone-screen"><img src="img/unisphere-screens/06-feed.webp" alt="UniSphere: The feed" loading="lazy" decoding="async"></div><figcaption>The feed</figcaption></figure><figure class="phone"><div class="phone-screen"><img src="img/unisphere-screens/07-filter-country.webp" alt="UniSphere: Filter by country" loading="lazy" decoding="async"></div><figcaption>Filter by country</figcaption></figure><figure class="phone"><div class="phone-screen"><img src="img/unisphere-screens/11-post.webp" alt="UniSphere: A post" loading="lazy" decoding="async"></div><figcaption>A post</figcaption></figure><figure class="phone"><div class="phone-screen"><img src="img/unisphere-screens/13-profile.webp" alt="UniSphere: Profile" loading="lazy" decoding="async"></div><figcaption>Profile</figcaption></figure><figure class="phone"><div class="phone-screen"><img src="img/unisphere-screens/14-share.webp" alt="UniSphere: Share an experience" loading="lazy" decoding="async"></div><figcaption>Share an experience</figcaption></figure><figure class="phone"><div class="phone-screen"><img src="img/unisphere-screens/17-chat-list.webp" alt="UniSphere: Messages" loading="lazy" decoding="async"></div><figcaption>Messages</figcaption></figure><figure class="phone"><div class="phone-screen"><img src="img/unisphere-screens/18-chat.webp" alt="UniSphere: Chat" loading="lazy" decoding="async"></div><figcaption>Chat</figcaption></figure></div><p class="screens-hint">Scroll sideways</p></div>
                 </div>
             </section>
-
             <section class="cs-sec" aria-labelledby="s7">
                 <div class="cs-sec-label"><span class="mono">07</span><h2 id="s7" class="display">My role</h2></div>
                 <div class="cs-body">
                     <h3 class="cs-headline">What I did</h3>
-                    <ul class="ticks">
-                        <li>Co-designed the concept and user structure</li>
-                        <li>Created user flows and wireframes in Figma</li>
-                        <li>Built reusable Figma component sets</li>
-                        <li>Designed the home feed, filtering interface and profile screens</li>
-                        <li>Contributed to the color system and visual direction</li>
-                        <li>Prepared polished mockups for presentation</li>
-                    </ul>
-                </div>
-            </section>
-
-            <section class="cs-sec" aria-labelledby="s8">
-                <div class="cs-sec-label"><span class="mono">08</span><h2 id="s8" class="display">Outcome</h2></div>
-                <div class="cs-body">
-                    <h3 class="cs-headline">A big move, a little less overwhelming</h3>
-                    <p>Purpose-specific sections, solid filtering and a warm visual identity give students abroad a structured way to connect, ask questions and share what they're going through.</p>
+                    <ul class="chips"><li>Concept &amp; structure</li><li>User flows</li><li>Wireframes</li><li>Figma components</li><li>Feed, filters &amp; profile</li><li>Color system</li></ul>
                 </div>
             </section>
         </div>
 
         <section class="dark reflection" aria-labelledby="refTitle">
-            <span class="asterisk" aria-hidden="true"><svg><use href="#ast"/></svg></span>
+            
             <div class="wrap">
                 <p class="section-kicker mono">Reflection</p>
                 <h2 id="refTitle" class="display section-title">What this taught me</h2>
@@ -197,18 +145,11 @@
         </a>
     </main>
 
-    <footer class="site-footer">
-        <div class="wrap">
-            <p class="section-kicker mono" style="color:#bdb6b1">Hiring, collaborating, or just curious?</p>
-            <h2 class="display say-hi">Say hi<span>*</span></h2>
-            <div class="footer-links">
-                <a class="pill mono" href="mailto:idilkale2000@hotmail.com">Email</a>
-                <a class="pill mono" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a class="pill mono" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume ↗</a>
-            </div>
-            <div class="footer-base mono"><span>© 2026 İdil Kale</span><span>Making things work for people</span></div>
-        </div>
-    </footer>
+<footer class="contact" id="contact">
+<div class="contact-top"><p>Hiring, collaborating, or just curious?</p><div class="contact-links"><a class="text-link" href="mailto:idilkale2000@hotmail.com">Email</a><a class="text-link" href="https://www.linkedin.com/in/idilkale1/" target="_blank" rel="noopener">LinkedIn</a><a class="text-link" href="idil/IdilKale_Resume.pdf" download="IdilKale_Resume.pdf">Resume</a></div></div>
+<h2 class="contact-title"><a href="mailto:idilkale2000@hotmail.com">Say hi*</a></h2>
+<div class="footer-base"><p>© 2026 İdil Kale</p><p>Making things work for people</p><a href="#main">Back to top</a></div>
+</footer>
     <a class="to-top" id="toTop" href="#main" aria-label="Back to top"><svg viewBox="0 0 26 30"><path d="M13 29V2M2 13 13 2l11 11" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
 </body>
 </html>

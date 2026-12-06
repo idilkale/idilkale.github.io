@@ -130,3 +130,24 @@ export function wobble(geo, t, amp) {
 export function cutout(material) {
     return material.clone();
 }
+
+/* ---------- the star material: glossy, in the site's own pink ----------
+   Reads --display from the page, so it matches the links and accents in both
+   themes and follows the theme switch live. */
+const accent = () => getComputedStyle(document.documentElement).getPropertyValue('--display').trim() || '#c42a72';
+export function inkMaterial() {
+    // glossy: a clear lacquer over the pink, so it catches highlights like the other 3D pieces
+    const m = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(accent()), roughness: 0.22, metalness: 0,
+        clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.75,
+    });
+    new MutationObserver(() => { m.color.set(accent()); dispatchEvent(new Event('ink:change')); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    return m;
+}
+/* the soft key + fill light that matte surfaces need (env reflections alone look flat) */
+export function addSoftLights(scene) {
+    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 5, 7); scene.add(key);
+    const back = new THREE.DirectionalLight(0xffffff, 0.6); back.position.set(4, -2, 3); scene.add(back);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xdcdcdc, 1.0));
+}

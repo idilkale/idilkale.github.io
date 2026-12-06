@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Armoni: the case study dressed in its own brand.
+   Cream paper, warm brown ink, lime and amber shapes, Montserrat + Fira Sans,
+   the sloth out of its frames, and pictures edge to edge.
+   ========================================================================== */
+body.proj-armoni {
+    --paper: #f4eee2;
+    --paper-2: #ebe3d3;
+    --white: #fbf8f1;
+    --ink: #2a2420;              /* 13:1 on the cream */
+    --ink-soft: #6e645a;         /* 5:1 */
+    --line: #d9cfbd;
+    --display: #4f6a10;          /* deep olive for text accents, 5.3:1 */
+    --lime: #a7c13d;
+    --amber: #e5a23a;
+    --footer-bg: #e9e0cd;
+    --f-sans: 'Fira Sans', system-ui, sans-serif;
+    --f-display: 'Montserrat', system-ui, sans-serif;
+    --f-serif: 'Montserrat', system-ui, sans-serif;
+    --f-mono: 'Fira Sans', system-ui, sans-serif;
+    background: var(--paper); color: var(--ink);
+    font-family: var(--f-sans); font-weight: 300;
+}
+/* the brand has one look; the light/dark switch doesn't apply here */
+body.proj-armoni .theme-toggle { visibility: hidden; }
+body.proj-armoni .asterisk { display: none; }                 /* the sloth is this page's mark */
+
+body.proj-armoni :is(.cs-headline, .section-title, .cs-hook, .ps p, .reflection .section-title, .next-project .display, .say-hi) {
+    font-family: 'Montserrat', system-ui, sans-serif; font-weight: 300; letter-spacing: -0.01em;
+}
+
+/* ---------- hero: the logo, and a big sloth on lime and amber shapes ---------- */
+.arm-hero { position: relative; overflow: hidden; }
+.arm-hero-inner {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 64px);
+    min-height: min(calc(100svh - var(--tabs-h)), 860px); padding-top: clamp(24px, 4vh, 48px); padding-bottom: clamp(24px, 4vh, 48px);
+}
+.arm-hero .crumbs { margin-bottom: clamp(28px, 6vh, 64px); }
+.arm-logo { margin: 0; }
+.arm-logo img { display: block; width: clamp(240px, 32vw, 460px); height: auto; margin-left: -2%; }
+.arm-hero .cs-kicker { margin-top: clamp(24px, 4vh, 40px); color: var(--ink-soft); }
+.arm-hero .cs-hook { font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.45; max-width: 26em; margin-top: 10px; }
+.arm-hero .cs-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; margin-top: clamp(24px, 4vh, 40px); max-width: 30em; }
+.arm-hero-art { position: relative; aspect-ratio: 1; width: 100%; max-width: 640px; justify-self: end; }
+.arm-blob { position: absolute; border-radius: 50%; }
+.arm-blob--lime { inset: 6% 2% 4% 10%; background: var(--lime); border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%; }
+.arm-blob--orange { width: 34%; aspect-ratio: 1; left: 0; bottom: 4%; background: var(--amber); }
+.arm-sloth { position: absolute; left: 50%; bottom: 6%; height: 84%; width: auto; transform: translateX(-46%); filter: drop-shadow(0 18px 24px rgba(42, 36, 32, .18)); }
+
+/* ---------- problem / solution and numbers on a soft lime field ---------- */
+body.proj-armoni .band.ps { background: color-mix(in srgb, var(--lime) 22%, var(--paper)); padding: clamp(48px, 9vh, 96px) 0; }
+body.proj-armoni .stat-num { color: var(--display); font-family: 'Montserrat', sans-serif; font-weight: 300; }
+
+/* ---------- pictures: out of their frames, edge to edge ---------- */
+body.proj-armoni .cs-body :is(.cs-fig, .figs):not(.arm-mascots) {
+    width: 100vw; max-width: none; margin-left: calc(50% - 50vw); transform: none;
+}
+body.proj-armoni .cs-body :is(.cs-fig, .figs):not(.arm-mascots).reveal:not(.is-in) { transform: translateY(28px); }
+body.proj-armoni .frame { border-radius: 0 !important; background: none; }
+body.proj-armoni .cs-fig img, body.proj-armoni .figs img { max-height: none; width: 100%; object-fit: cover; }
+body.proj-armoni .cs-fig figcaption, body.proj-armoni .figs figcaption { padding-left: var(--gutter); }
+/* logo + grid sit on the cream itself, not on a card */
+body.proj-armoni .frame.frame--pad { background: none !important; padding: clamp(24px, 5vw, 72px) 0; }
+body.proj-armoni .frame.frame--pad img { max-height: 380px; width: auto; margin: 0 auto; }
+/* grids go seamless: merch, spaces, products */
+body.proj-armoni .figs { gap: 0; }
+body.proj-armoni .figs--fill .frame img { aspect-ratio: 4 / 3; height: 100%; }
+body.proj-armoni .products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body.proj-armoni .products .frame { aspect-ratio: 3 / 4; }
+
+/* ---------- mascot: three sloths, free and big ---------- */
+body.proj-armoni .arm-mascots {
+    position: relative; display: grid; grid-template-columns: 1.35fr 1fr 1fr; align-items: end; gap: clamp(8px, 2vw, 24px);
+    width: min(1180px, 100vw - 2 * var(--gutter)); margin: clamp(24px, 5vh, 48px) 0 0 50%; transform: translateX(-50%);
+    padding: clamp(24px, 6vh, 64px) 0 0;
+}
+body.proj-armoni .arm-mascots.reveal:not(.is-in) { transform: translate(-50%, 28px); }
+body.proj-armoni .arm-mascots::before {   /* a soft amber field behind them */
+    content: ""; position: absolute; left: 8%; right: 8%; bottom: 0; height: 62%; z-index: -1;
+    background: color-mix(in srgb, var(--amber) 28%, var(--paper)); border-radius: 50% 50% 0 0 / 70% 70% 0 0;
+}
+body.proj-armoni .arm-mascots .frame { background: none; overflow: visible; }
+body.proj-armoni .arm-mascots img { width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 14px 18px rgba(42, 36, 32, .16)); }
+body.proj-armoni .arm-mascots figure:nth-child(2) img { width: 88%; margin: 0 auto; }
+body.proj-armoni .arm-mascots figcaption { text-align: center; padding: 10px 0 18px; }
+
+/* ---------- a sloth stretched out on top of the website picture ---------- */
+.arm-perch-fig { position: relative; margin-top: clamp(90px, 14vw, 180px) !important; }
+.arm-perch { position: absolute !important; z-index: 2; right: 10%; bottom: calc(100% - 22px); width: clamp(180px, 24vw, 340px) !important; height: auto !important; object-fit: contain !important; filter: drop-shadow(0 10px 12px rgba(42, 36, 32, .2)); }
+
+/* ---------- reflection, next project, footer in the brand ---------- */
+body.proj-armoni .reflection { background: transparent; }
+body.proj-armoni .next-project:hover .display { color: var(--display); }
+body.proj-armoni .site-footer { background: var(--footer-bg); }
+
+@media (max-width: 860px) {
+    .arm-hero-inner { grid-template-columns: 1fr; min-height: 0; }
+    .arm-hero-art { order: -1; max-width: 420px; justify-self: center; }
+    body.proj-armoni .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.proj-armoni .arm-mascots { grid-template-columns: 1fr 1fr; }
+    body.proj-armoni .arm-mascots figure:first-child { grid-column: 1 / -1; }
+}
+
+/* fixes */
+.arm-hero .cs-meta > div { padding: 0 !important; border: 0 !important; }
+body.proj-armoni .arm-mascots .frame { aspect-ratio: auto; height: auto; }
+body.proj-armoni .arm-mascots img { height: auto !important; max-height: 520px; object-fit: contain !important; aspect-ratio: auto !important; }
+/* the construction grid is drawn on white: let it sit on the cream, not on a white slab */
+body.proj-armoni .cs-fig:has(img[src*="clearspace"]) { width: min(760px, 100%); margin-left: 0; }
+body.proj-armoni img[src*="clearspace"] { mix-blend-mode: multiply; }
+.arm-crumbs { margin: clamp(20px, 4vh, 40px) 0 0 !important; }
+.arm-hero-inner { min-height: min(calc(100svh - var(--tabs-h) - 60px), 800px); }
+/* the construction grid at a sensible size, no empty band above it */
+body.proj-armoni .cs-fig:has(img[src*="clearspace"]) { width: min(620px, 100%) !important; margin: 24px 0 0 !important; }
+body.proj-armoni .frame:has(img[src*="clearspace"]) { padding: 0 !important; }
+body.proj-armoni .frame.frame--pad { padding: clamp(8px, 2vw, 24px) 0; }
+@media (max-width: 860px) { .arm-hero-art { max-width: 340px; } }
