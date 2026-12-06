@@ -279,3 +279,18 @@ body.case footer.contact .footer-base { margin-top: 0; }
 .tiles:has(.tile:nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 760px) { .tiles:has(.tile:nth-child(5)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .arm-grid img { width: 100%; max-width: 880px; display: block; margin: 0 auto; }
+
+/* ---------- dark mode for the case pages ---------- */
+:root[data-theme="dark"] body.case:not(.proj-armoni) {
+    --paper: #131412; --paper-2: #1d1e1b; --white: #1d1e1b;
+    --ink: #ecece6; --ink-soft: #a3a49b; --muted: #a3a49b; --line: #33342f; --rule: #363731;
+    --display: #ecece6;
+}
+:root[data-theme="dark"] body.case .browser-bar { background: #2a2b27; }
+:root[data-theme="dark"] body.case .browser-bar i { background: #4a4b45; }
+:root[data-theme="dark"] body.case .browser-bar span { background: #1d1e1b; color: var(--muted); }
+/* logos drawn on white: give them a white card instead of multiplying into the dark */
+:root[data-theme="dark"] body.case .rts-logo img { mix-blend-mode: normal; background: #fff; border-radius: 14px; padding: clamp(16px, 3vw, 36px); }
+.swatch-pair:last-child code { color: #20211e; }
+/* Armoni's line drawings are black ink: turn them light in dark mode */
+:root[data-theme="dark"] body.case :is(.arm-cover img, .arm-grid img, .arm-logo img) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: normal; }

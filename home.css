@@ -187,3 +187,51 @@ body:not(.case) .play > .project-grid { max-width: calc(1240px - 2 * var(--gutte
 .hero { padding-top: clamp(110px, 19vh, 230px); }
 .hero-bottom:not(.side-head) { margin-top: clamp(150px, 24vh, 290px); }
 @media (max-width: 700px) { .hero { padding-top: 72px; } .hero-bottom:not(.side-head) { margin-top: 112px; } }
+/* home: one line under each section label, none under the cards */
+body.home .project { border-bottom: 0; }
+body.home .hero-bottom { border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+body.home .play { padding-top: clamp(72px, 9vw, 128px); }
+
+/* ---------- light / dark ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:#131412; --ink:#ecece6; --muted:#a3a49b; --rule:#363731;
+  /* the case-study tokens follow along */
+  --paper-2:#1c1d1a; --white:#1c1d1a; --ink-soft:#a3a49b; --line:#363731;
+}
+:root[data-theme="dark"] .site-header { background:rgba(19,20,18,.96); }
+:root[data-theme="dark"] .side-image { background:#1c1d1a; }
+:root[data-theme="dark"] .contact { background:#0b0b0a; border-top:1px solid var(--rule); }
+:root[data-theme="dark"] .skip { color:var(--paper); }
+html { transition:background-color .3s; }
+body, .site-header { transition:background-color .3s, color .3s, border-color .25s; }
+
+.site-header { justify-content:flex-end; }
+.site-header .site-nav { margin-right:auto; }
+.site-header:has(.mode-toggle) .site-nav { margin-left:auto; margin-right:0; }
+.mode-toggle { display:grid; place-items:center; width:36px; height:36px; margin:-8px -8px -8px clamp(12px,2vw,28px); padding:0; border:0; border-radius:50%; background:none; color:inherit; cursor:pointer; }
+.mode-toggle:hover { background:color-mix(in srgb, var(--ink) 8%, transparent); }
+.mode-toggle svg { grid-area:1/1; width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; transition:opacity .25s, transform .35s var(--ease); }
+.mode-toggle .i-moon { fill:currentColor; stroke:none; }
+:root:not([data-theme="dark"]) .mode-toggle .i-sun,
+:root[data-theme="dark"] .mode-toggle .i-moon { opacity:0; transform:rotate(-60deg) scale(.6); }
+/* Armoni wears its own brand colors either way */
+body.proj-armoni .mode-toggle { visibility:hidden; }
+
+/* ---------- footer: the name, edge to edge ---------- */
+.contact-title { margin:clamp(48px,6vw,88px) 0 clamp(32px,4vw,56px); line-height:0; letter-spacing:0; }
+.contact-title a { display:block; transition:color .25s; }
+.contact-title .foot-name { width:100%; height:auto; }
+
+/* ---------- no divider lines anywhere ---------- */
+.project, body.home .project { border-bottom: 0; }
+body.home .hero-bottom { border-bottom: 0; padding-bottom: 0; }
+.site-header, .site-header.scrolled { border-bottom-color: transparent !important; }
+.footer-base { border-top: 0; }
+:root[data-theme="dark"] .contact { border-top: 0; }
+.rq { border-top: 0; }
+body.case .entry, body.case .entry:last-child, body.case .kv > div, body.case .kv { border-top: 0 !important; border-bottom: 0 !important; }
+body.case .degree-plus::before, body.case .degree-plus::after { display: none; }
+body.case .callout { border-left: 0; padding-left: 0; }
+/* footer name: a signature, not a billboard */
+.contact-title .foot-name { width: clamp(200px, 30vw, 460px); }
