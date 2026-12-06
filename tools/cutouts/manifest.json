@@ -1,0 +1,274 @@
+[
+  {
+    "name": "armoni-main",
+    "source": "img/armoni__idilkale-stationary-package-1600.webp",
+    "output": "img/cutouts/armoni-main.png",
+    "size": [
+      1358,
+      884
+    ],
+    "bbox": [
+      131,
+      123,
+      1441,
+      959
+    ],
+    "transparent_fraction": 0.359,
+    "rgb_preserved": true
+  },
+  {
+    "name": "armoni-hover",
+    "source": "img/armoni__idilkale-item-main-3-1600.webp",
+    "output": "img/cutouts/armoni-hover.png",
+    "size": [
+      1174,
+      757
+    ],
+    "bbox": [
+      379,
+      170,
+      1505,
+      879
+    ],
+    "transparent_fraction": 0.375,
+    "rgb_preserved": true
+  },
+  {
+    "name": "signature-main",
+    "source": "img/signature__picture-1536.webp",
+    "output": "img/cutouts/signature-main.png",
+    "size": [
+      1569,
+      1047
+    ],
+    "bbox": [
+      15,
+      25,
+      1536,
+      1024
+    ],
+    "transparent_fraction": 0.211,
+    "rgb_preserved": true
+  },
+  {
+    "name": "signature-hover",
+    "source": "img/signature__tickets-payment-1440.webp",
+    "output": "img/cutouts/signature-hover.png",
+    "size": [
+      1267,
+      1128
+    ],
+    "bbox": [
+      111,
+      343,
+      1330,
+      1423
+    ],
+    "transparent_fraction": 0.284,
+    "rgb_preserved": true
+  },
+  {
+    "name": "rts-main",
+    "source": "img/rts__prototypes-1536.webp",
+    "output": "img/cutouts/rts-main.png",
+    "size": [
+      1583,
+      1068
+    ],
+    "bbox": [
+      0,
+      4,
+      1535,
+      1024
+    ],
+    "transparent_fraction": 0.201,
+    "rgb_preserved": true
+  },
+  {
+    "name": "rts-hover",
+    "source": "img/rts__sitemap-canvas-1308.webp",
+    "output": "img/cutouts/rts-hover.png",
+    "size": [
+      1356,
+      623
+    ],
+    "bbox": [
+      0,
+      0,
+      1308,
+      575
+    ],
+    "transparent_fraction": 0.568,
+    "rgb_preserved": true
+  },
+  {
+    "name": "unisphere-main",
+    "source": "img/unisphere__va325_figma_mockup_newnew-1600.webp",
+    "output": "img/cutouts/unisphere-main.png",
+    "size": [
+      1534,
+      804
+    ],
+    "bbox": [
+      51,
+      9,
+      1537,
+      765
+    ],
+    "transparent_fraction": 0.207,
+    "rgb_preserved": true
+  },
+  {
+    "name": "unisphere-hover",
+    "source": "img/unisphere__va325-1600.webp",
+    "output": "img/cutouts/unisphere-hover.png",
+    "size": [
+      1648,
+      979
+    ],
+    "bbox": [
+      0,
+      0,
+      1600,
+      931
+    ],
+    "transparent_fraction": 0.7,
+    "rgb_preserved": true
+  },
+  {
+    "name": "vr-main",
+    "source": "img/vr_lab__lab1-1600.webp",
+    "output": "img/cutouts/vr-main.png",
+    "size": [
+      682,
+      604
+    ],
+    "bbox": [
+      219,
+      51,
+      853,
+      607
+    ],
+    "transparent_fraction": 0.508,
+    "rgb_preserved": true
+  },
+  {
+    "name": "digital-sun-main",
+    "source": "img/digital-sun__new_coverphoto-1600.webp",
+    "output": "img/cutouts/digital-sun-main.png",
+    "size": [
+      776,
+      777
+    ],
+    "bbox": [
+      436,
+      135,
+      1164,
+      864
+    ],
+    "transparent_fraction": 0.31,
+    "rgb_preserved": true
+  },
+  {
+    "name": "digital-sun-hover",
+    "source": "img/digital-sun__new_coverphoto2-1600.webp",
+    "output": "img/cutouts/digital-sun-hover.png",
+    "size": [
+      775,
+      778
+    ],
+    "bbox": [
+      437,
+      135,
+      1164,
+      865
+    ],
+    "transparent_fraction": 0.313,
+    "rgb_preserved": true
+  },
+  {
+    "name": "catastrophe-main",
+    "source": "img/catastrophe__29-1600.webp",
+    "output": "img/cutouts/catastrophe-main.png",
+    "size": [
+      1648,
+      1137
+    ],
+    "bbox": [
+      0,
+      484,
+      1600,
+      1573
+    ],
+    "transparent_fraction": 0.145,
+    "rgb_preserved": true
+  },
+  {
+    "name": "catastrophe-hover",
+    "source": "img/catastrophe__17-1600.webp",
+    "output": "img/cutouts/catastrophe-hover.png",
+    "size": [
+      402,
+      385
+    ],
+    "bbox": [
+      647,
+      582,
+      1001,
+      919
+    ],
+    "transparent_fraction": 0.551,
+    "rgb_preserved": true
+  },
+  {
+    "name": "ocean-main",
+    "source": "img/the_ocean__ocean_new-1024.webp",
+    "output": "img/cutouts/ocean-main.png",
+    "size": [
+      715,
+      453
+    ],
+    "bbox": [
+      185,
+      237,
+      852,
+      642
+    ],
+    "transparent_fraction": 0.173,
+    "rgb_preserved": true
+  },
+  {
+    "name": "ocean-hover",
+    "source": "img/the_ocean__theocean_photo-1600.webp",
+    "output": "img/cutouts/ocean-hover.png",
+    "size": [
+      1648,
+      702
+    ],
+    "bbox": [
+      0,
+      96,
+      1600,
+      750
+    ],
+    "transparent_fraction": 0.93,
+    "rgb_preserved": true
+  },
+  {
+    "name": "vr-hover",
+    "source": "img/vr_lab__lab2-1600.webp",
+    "output": "img/cutouts/vr-hover.png",
+    "size": [
+      878,
+      547
+    ],
+    "bbox": [
+      387,
+      319,
+      1217,
+      818
+    ],
+    "transparent_fraction": 0.692,
+    "rgb_preserved": true
+  }
+]
