@@ -372,3 +372,4 @@ body.case .screens-track { padding-inline: 14px; margin-inline: -14px; width: ca
 /* before/after labels sit above the slider, not on the picture */
 .compare-tags { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; font-size: 13px; color: var(--muted); }
 .compare-tags + .compare { margin-top: 10px; }
+.paths > .screens-hint { margin-top: clamp(28px, 4vw, 44px); }
