@@ -71,8 +71,23 @@
       es.forEach(e => { if (e.isIntersecting) { queue.push(e.target); io.unobserve(e.target); } });
       if (queue.length && !flushing) { flushing = true; requestAnimationFrame(flush); }
     }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+    // items in a sideways-scrolling row can sit outside the visible part of the row, where the
+    // observer never sees them: they come in with the row instead of on their own
+    const inRow = el => {
+      for (let x = el.parentElement; x && x !== document.body; x = x.parentElement) {
+        const o = getComputedStyle(x).overflowX;
+        if (o === 'auto' || o === 'scroll') return true;
+      }
+      return false;
+    };
+    // and if a row only becomes scrollable later (a resize), scrolling it shows everything in it
+    document.addEventListener('scroll', e => {
+      const t = e.target;
+      if (t !== document && t.querySelectorAll) t.querySelectorAll('.rise:not(.in)').forEach(el => { el.style.transitionDelay = '0ms'; el.classList.add('in'); });
+    }, { capture: true, passive: true });
     document.querySelectorAll(sel).forEach(el => {
       if (el.closest('.flow-steps')) return;
+      if (inRow(el)) return;
       if (el.getBoundingClientRect().top < innerHeight * 0.85) return;   // already on screen: just show it
       el.classList.add('rise');
       io.observe(el);
@@ -83,20 +98,97 @@
   document.querySelectorAll('[data-flow]').forEach(flow => {
     const shots = [...flow.querySelectorAll('.flow-phone img, .flow-screens img, .flow-screens video')];
     const steps = [...flow.querySelectorAll('.flow-steps li')];
+    const stickEl = flow.querySelector('.flow-stick');
+    const pinned = () => !stickEl || getComputedStyle(stickEl).display !== 'none';
+    // videos wait (preload="none", poster showing) until the flow is close; then the current
+    // clip and the one after it load, so each is ready by the time its step arrives
+    const warm = v => { if (v && v.tagName === 'VIDEO' && v.preload !== 'auto') { v.preload = 'auto'; v.load(); } };
+    let near = false, cur = 0;
     const show = n => {
+      cur = n;
       shots.forEach((s, k) => {
         s.classList.toggle('on', k === n);
         if (s.tagName === 'VIDEO') {
-          if (k === n && !reduce) { s.currentTime = 0; s.play().catch(() => {}); } else s.pause();
+          if (k === n && near && pinned() && !reduce) { warm(s); s.currentTime = 0; s.play().catch(() => {}); } else s.pause();
         }
       });
+      if (near && pinned()) warm(shots[n + 1]);
       steps.forEach((s, k) => s.classList.toggle('on', k === n));
     };
     show(0);
+    new IntersectionObserver(es => es.forEach(e => {
+      near = e.isIntersecting;
+      if (near && pinned()) { warm(shots[0]); show(cur); } else if (!near) shots.forEach(s => s.tagName === 'VIDEO' && s.pause());
+    }), { rootMargin: '900px 0px' }).observe(flow);
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) show(steps.indexOf(e.target));
     }), { rootMargin: '-45% 0px -45% 0px' });
     steps.forEach(s => io.observe(s));
+
+    /* phones: no pinned screen sliding over the text; each step carries its own screen
+       above its words (CSS shows these only on small screens) */
+    const stick = flow.querySelector('.flow-stick');
+    if (stick) steps.forEach((li, k) => {
+      const copy = stick.cloneNode(true);
+      copy.className = 'flow-inline';
+      const own = [...copy.querySelectorAll('.flow-phone img, .flow-screens img, .flow-screens video')];
+      own.forEach((s, j) => { if (j === k) s.classList.add('on'); else s.remove(); });
+      const v = copy.querySelector('video');
+      if (v) {
+        v.removeAttribute('autoplay'); v.muted = true; v.preload = 'none';
+        const shown = () => getComputedStyle(copy).display !== 'none';
+        // start loading a screen or so before it arrives
+        new IntersectionObserver(es => es.forEach(e => {
+          if (e.isIntersecting && shown()) warm(v);
+        }), { rootMargin: '700px 0px' }).observe(v);
+        // play only while on screen
+        new IntersectionObserver(es => es.forEach(e => {
+          if (e.isIntersecting && !reduce && shown()) v.play().catch(() => {}); else v.pause();
+        }), { threshold: 0.4 }).observe(v);
+      }
+      li.prepend(copy);
+    });
+  });
+  /* ---------- brochure: arrows, keys and swipes turn the pages ---------- */
+  document.querySelectorAll('[data-book]').forEach(book => {
+    const track = book.querySelector('.book-track');
+    const prev = book.querySelector('.book-prev'), next = book.querySelector('.book-next'), count = book.querySelector('.book-count');
+    // what a "page turn" is depends on the layout: a spread on wide screens, a page on phones
+    const stops = () => [...track.querySelectorAll('.book-spread')].flatMap(sp => getComputedStyle(sp).display === 'contents' ? [...sp.children] : [sp]);
+    const at = () => { const st = stops(), x = track.scrollLeft + track.clientWidth / 2; let k = 0; st.forEach((e, i) => { if (e.offsetLeft <= x) k = i; }); return [k, st]; };
+    const sync = () => {
+      const [k, st] = at();
+      const spreadish = st[0] && st[0].classList.contains('book-spread');
+      count.textContent = spreadish ? `${k + 1} / ${st.length}` : `Page ${k + 1} / ${st.length}`;
+      prev.disabled = k === 0; next.disabled = k === st.length - 1;
+    };
+    const go = d => { const [k, st] = at(); const t = st[Math.max(0, Math.min(st.length - 1, k + d))]; track.scrollTo({ left: t.offsetLeft - (track.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); };
+    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    let raf; track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+    addEventListener('resize', sync); sync();
+  });
+  /* ---------- tabs that switch which feed the phone shows ---------- */
+  document.querySelectorAll('[data-paths]').forEach(box => {
+    const tabs = [...box.querySelectorAll('[role="tab"]')];
+    const pick = (t, focus) => {
+      tabs.forEach(x => {
+        const on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(x.getAttribute('aria-controls'));
+        panel.hidden = !on;
+        if (on) { const ph = panel.querySelector('.path-phone'); if (ph) ph.scrollTop = 0; }
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(t));
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+      });
+    });
+    pick(tabs[0]);
   });
   /* ---------- before / after slider ---------- */
   document.querySelectorAll('[data-compare]').forEach(c => {

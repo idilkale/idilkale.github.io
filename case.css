@@ -294,3 +294,72 @@ body.case footer.contact .footer-base { margin-top: 0; }
 .swatch-pair:last-child code { color: #20211e; }
 /* Armoni's line drawings are black ink: turn them light in dark mode */
 :root[data-theme="dark"] body.case :is(.arm-cover img, .arm-grid img, .arm-logo img) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: normal; }
+
+/* ---------- phones: each flow step shows its own screen, nothing pinned over the text ---------- */
+.flow-inline { display: none; }
+@media (max-width: 760px) {
+    .flow .flow-stick { display: none; }
+    .flow .flow-steps li, .flow--browser .flow-steps li { min-height: 0; display: block; padding: 0; margin: 0 0 clamp(40px, 10vw, 56px); color: var(--ink); }
+    .flow .flow-steps li:first-child { min-height: 0; }
+    .flow-inline { display: block; margin: 0 0 18px; }
+    .flow-inline .flow-phone { width: min(62vw, 240px); margin-inline: auto; }
+    .flow-inline .flow-browser { width: 100%; }
+    .flow-inline .flow-screens { position: relative; }
+    .flow-inline .flow-phone img, .flow-inline .flow-screens img, .flow-inline .flow-screens video { opacity: 1; }
+}
+
+/* breathing room: links under chips, and the last section before the closing bands */
+body.case .cs-body .chips + .cs-actions, body.case .cs-body .cs-actions { margin-top: clamp(28px, 3vw, 40px); }
+body.case .cs-sec:last-child { padding-bottom: clamp(80px, 10vw, 150px); }
+
+/* persona sheets are documents: show them whole (the 3:2 crop is for photos only) */
+.persona img[src*="persona"], .persona img[src*="component"] { aspect-ratio: auto; object-fit: contain; }
+/* sideways rows: room for the first item's frame, ring and shadow, while it still lines up with the text */
+body.case .screens-track { padding-inline: 14px; margin-inline: -14px; width: calc(100% + 28px); scroll-padding-inline: 14px; }
+
+/* ---------- Armoni: spaces, outside and in ---------- */
+.spaces { display: grid; gap: clamp(16px, 2vw, 24px); margin-top: 28px; }
+.spaces figure { margin: 0; }
+.spaces img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.spaces figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* ---------- a brochure you can page through: spreads on wide screens, single pages on phones ---------- */
+.book { margin-top: 28px; }
+.book-track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; border-radius: 12px; background: var(--paper-2); }
+.book-track::-webkit-scrollbar { display: none; }
+.book-track:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+.book-spread { flex: 0 0 100%; display: flex; justify-content: center; align-items: center; padding: clamp(16px, 3vw, 40px); scroll-snap-align: center; }
+.book-spread img { display: block; width: auto; height: min(62vh, 560px); max-width: 50%; object-fit: contain; box-shadow: 0 24px 40px -28px rgba(0, 0, 0, .45); }
+.book-spread img:first-child:not(:last-child) { border-radius: 6px 0 0 6px; box-shadow: inset -12px 0 18px -14px rgba(0, 0, 0, .35), 0 24px 40px -28px rgba(0, 0, 0, .45); }
+.book-spread img:last-child:not(:first-child) { border-radius: 0 6px 6px 0; }
+.book-spread--single img { border-radius: 6px; max-width: 100%; }
+.book-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.book-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; font-size: 16px; cursor: pointer; }
+.book-nav button:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.book-nav button:disabled { opacity: .3; cursor: default; }
+.book-count { min-width: 6.5em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+    /* one page per swipe */
+    .book-spread { display: contents; }
+    .book-spread img, .book-spread--single img { flex: 0 0 100%; height: auto; max-width: none; width: 100%; padding: 16px 12%; box-sizing: border-box; scroll-snap-align: center; border-radius: 0; box-shadow: none; }
+}
+
+/* ---------- UniSphere: one feed per student path ---------- */
+.paths { margin-top: 28px; }
+.path-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.path-tabs button { font: inherit; font-size: 15px; padding: 8px 16px 8px 12px; border-radius: 99px; border: 1px solid var(--rule); background: none; color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.path-tabs button::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.path-tabs button[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.path-panel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+.path-panel[hidden] { display: none; }
+.path-phone { width: clamp(220px, 22vw, 270px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; margin: 6px; }
+.path-phone::-webkit-scrollbar { display: none; }
+.path-phone:focus-visible { outline: 2px solid var(--ink); outline-offset: 10px; }
+.path-name { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.path-name::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.path-title { margin: 0 0 10px; font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -.04em; line-height: 1.1; }
+.path-copy p:last-child { margin: 0; color: var(--muted); max-width: 26em; }
+@media (max-width: 700px) {
+    .path-panel { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .path-copy p:last-child { margin-inline: auto; }
+}
