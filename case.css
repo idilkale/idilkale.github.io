@@ -295,18 +295,6 @@ body.case footer.contact .footer-base { margin-top: 0; }
 /* Armoni's line drawings are black ink: turn them light in dark mode */
 :root[data-theme="dark"] body.case :is(.arm-cover img, .arm-grid img, .arm-logo img) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: normal; }
 
-/* ---------- phones: each flow step shows its own screen, nothing pinned over the text ---------- */
-.flow-inline { display: none; }
-@media (max-width: 760px) {
-    .flow .flow-stick { display: none; }
-    .flow .flow-steps li, .flow--browser .flow-steps li { min-height: 0; display: block; padding: 0; margin: 0 0 clamp(40px, 10vw, 56px); color: var(--ink); }
-    .flow .flow-steps li:first-child { min-height: 0; }
-    .flow-inline { display: block; margin: 0 0 18px; }
-    .flow-inline .flow-phone { width: min(62vw, 240px); margin-inline: auto; }
-    .flow-inline .flow-browser { width: 100%; }
-    .flow-inline .flow-screens { position: relative; }
-    .flow-inline .flow-phone img, .flow-inline .flow-screens img, .flow-inline .flow-screens video { opacity: 1; }
-}
 
 /* breathing room: links under chips, and the last section before the closing bands */
 body.case .cs-body .chips + .cs-actions, body.case .cs-body .cs-actions { margin-top: clamp(28px, 3vw, 40px); }
@@ -363,3 +351,24 @@ body.case .screens-track { padding-inline: 14px; margin-inline: -14px; width: ca
     .path-panel { grid-template-columns: 1fr; justify-items: center; text-align: center; }
     .path-copy p:last-child { margin-inline: auto; }
 }
+
+/* ---------- phones: the screen stays pinned while the steps go by, on a solid band of page
+   colour, so the words slide cleanly underneath it instead of showing around or through it ---------- */
+@media (max-width: 760px) {
+    .flow .flow-stick, .flow--browser .flow-stick {
+        top: 56px; z-index: 3; background: var(--paper);
+        padding: 10px 0 14px;
+        /* the band reaches the screen edges and up to the top of the window */
+        box-shadow: 0 0 0 100vmax var(--paper);
+        clip-path: inset(-56px -100vmax 0 -100vmax);
+    }
+    .flow .flow-stick::after {
+        content: ""; position: absolute; left: -100vmax; right: -100vmax; top: 100%; height: 28px;
+        background: linear-gradient(var(--paper), transparent); pointer-events: none;
+    }
+    .flow .flow-steps { position: relative; z-index: 1; }
+}
+
+/* before/after labels sit above the slider, not on the picture */
+.compare-tags { display: flex; justify-content: space-between; gap: 16px; margin-top: 28px; font-size: 13px; color: var(--muted); }
+.compare-tags + .compare { margin-top: 10px; }

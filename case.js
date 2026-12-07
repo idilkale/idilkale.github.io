@@ -120,34 +120,21 @@
       near = e.isIntersecting;
       if (near && pinned()) { warm(shots[0]); show(cur); } else if (!near) shots.forEach(s => s.tagName === 'VIDEO' && s.pause());
     }), { rootMargin: '900px 0px' }).observe(flow);
+    const stacked = () => getComputedStyle(flow).gridTemplateColumns.split(' ').length === 1;
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) show(steps.indexOf(e.target));
+      if (e.isIntersecting && !stacked()) show(steps.indexOf(e.target));
     }), { rootMargin: '-45% 0px -45% 0px' });
     steps.forEach(s => io.observe(s));
-
-    /* phones: no pinned screen sliding over the text; each step carries its own screen
-       above its words (CSS shows these only on small screens) */
-    const stick = flow.querySelector('.flow-stick');
-    if (stick) steps.forEach((li, k) => {
-      const copy = stick.cloneNode(true);
-      copy.className = 'flow-inline';
-      const own = [...copy.querySelectorAll('.flow-phone img, .flow-screens img, .flow-screens video')];
-      own.forEach((s, j) => { if (j === k) s.classList.add('on'); else s.remove(); });
-      const v = copy.querySelector('video');
-      if (v) {
-        v.removeAttribute('autoplay'); v.muted = true; v.preload = 'none';
-        const shown = () => getComputedStyle(copy).display !== 'none';
-        // start loading a screen or so before it arrives
-        new IntersectionObserver(es => es.forEach(e => {
-          if (e.isIntersecting && shown()) warm(v);
-        }), { rootMargin: '700px 0px' }).observe(v);
-        // play only while on screen
-        new IntersectionObserver(es => es.forEach(e => {
-          if (e.isIntersecting && !reduce && shown()) v.play().catch(() => {}); else v.pause();
-        }), { threshold: 0.4 }).observe(v);
-      }
-      li.prepend(copy);
-    });
+    // phones: the screen sits on top, so follow the words people are reading just below it
+    const follow = () => {
+      if (!stacked() || !stickEl) return;
+      // the topmost words still visible below the screen are the ones being read
+      const sb = stickEl.getBoundingClientRect().bottom;
+      let k = steps.findIndex(li => (li.querySelector('b') || li).getBoundingClientRect().bottom > sb + 8);
+      if (k < 0) k = steps.length - 1;
+      if (k !== cur || !shots[k].classList.contains('on')) show(k);
+    };
+    addEventListener('scroll', follow, { passive: true }); addEventListener('resize', follow); follow();
   });
   /* ---------- brochure: arrows, keys and swipes turn the pages ---------- */
   document.querySelectorAll('[data-book]').forEach(book => {
