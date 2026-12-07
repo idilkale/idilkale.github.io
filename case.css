@@ -380,6 +380,7 @@ body.case .screens-track { padding-inline: 14px; margin-inline: -14px; width: ca
 .shots img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--rule); }
 .shots figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .shots--crop img { aspect-ratio: 4 / 5; object-fit: cover; }
+.shots--even img { aspect-ratio: 3 / 4; object-fit: contain; background: #fff; }
 body.case .cs-body .shots + p, body.case .cs-body .tiles + p, body.case .cs-body .shots + .callout { margin-top: clamp(28px, 3vw, 40px); }
 .tile figcaption b { font-weight: 500; color: var(--ink); }
 @media (max-width: 640px) { .shots { grid-template-columns: repeat(var(--cols-m, var(--cols, 2)), minmax(0, 1fr)); } }
